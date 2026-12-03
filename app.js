@@ -405,6 +405,7 @@ const TIPS = {
   ext: { t: "Pre-Mkt / After Hrs", d: "The stock's price OUTSIDE regular trading (pre-market 4:00–9:30 AM ET, after-hours 4:00–8:00 PM ET) and its move vs. the last regular close. Thinner trading than the regular session — treat it as an indication, not a fill price. The Day column always stays the last regular session's move. This column appears only while a fresh extended-session quote exists and disappears when the market opens." },
   qarp: { t: "QARP", d: "Quality At a Reasonable Price — a 0–100 score blending business quality (60%) with value/DCF (40%). Higher is better; 72+ is a Strong Buy. See the Framework tab for the full method." },
   dcf: { t: "DCF score (1–5)", d: "How cheap the stock is vs. an estimate of its fair value. 5 = deep value (>30% upside), 3 = fairly priced, 1 = expensive." },
+  sector_pe: { t: "Sector P/E — trailing → forward", d: "The middle (median) price ÷ earnings of the Shariah-compliant stocks on this site in the same sector, on the last 12 months and on next year's estimate. Compare it with the stock's own P/E beside it: a lower number than its sector means the stock is priced below its peers on earnings. Loss-making companies have no P/E and are left out, and so are sectors with fewer than five companies. It covers only the stocks listed here, not the whole market. Not part of the QARP score." },
   pe: { t: "P/E — trailing → forward", d: "Price ÷ earnings on the last 12 months (trailing) vs. the next 12 months' estimate (forward). Shown side by side so the trailing-vs-forward gap is visible at a glance. A big drop (e.g. 23 → 7) means earnings are expected to surge — trailing understates how cheap it is; a rise means earnings are expected to fall. ↻ marks a CYCLICAL: for those, the DCF is anchored on forward / through-cycle earnings, not the distorted trailing number. N/A = no positive earnings on that basis (a loss). Not part of the QARP score — a read-through for auditing the valuation." },
   mech: { t: "Quality (out of 105)", d: "The quality half of QARP — the sum of five dimensions: Valuation, Growth, Moat & Returns, Balance Sheet, and Capital Allocation." },
   verdict: { t: "Verdict", d: "The QARP score turned into a call: ≥85 Strongest, ≥72 Strong Buy, ≥66 Buy, ≥60 Hold-Qual, 35–59 Avoid, <35 Strong Avoid." },
@@ -483,8 +484,14 @@ function openCallReturn(tk, livePx) {
   return ((livePx || open.exit_price) / open.start_price - 1) * 100;
 }
 function callsCell(tk, livePx) {
-  const list = callsFor(tk);
-  if (!list.length) return `<span class="muted">—</span>`;
+  const all = callsFor(tk);
+  if (!all.length) return `<span class="muted">—</span>`;
+  // 2026-12-03 (owner: too much empty space in the tables): a name with five past calls made its row five
+  // lines tall. The row shows the newest call; the earlier ones are counted beside it, listed on hover, and
+  // shown in full in the stock's detail view.
+  const list = all.slice(-1), older = all.slice(0, -1);
+  const olderTip = older.map((c) => `${c.verdict} ${c.start_date} to ${c.end_date || "now"}: ${c.return_pct != null ? fmtPct(c.return_pct, 1) : "n/a"}`).join(" · ");
+  const more = older.length ? `<span class="call-more" title="${esc("Earlier calls: " + olderTip)}">+${older.length} earlier</span>` : "";
   return list.map((c) => {
     const ret = c.open && livePx && c.start_price ? (livePx / c.start_price - 1) * 100 : c.return_pct;
     const when = c.open
@@ -493,6 +500,18 @@ function callsCell(tk, livePx) {
     return `<div class="call-line ${c.open ? "open" : "closed"}" title="${c.verdict} called ${c.start_date} @ $${c.start_price}${c.open ? " — open, marks to current price" : ` — closed ${c.end_date} @ $${c.exit_price} (locked)`}">
       <span class="badge sm ${verdictSlug(c.verdict)}">${vAbbr(c.verdict)}</span>
       <span class="call-when">${when}</span>
+      <b class="${signClass(ret)}">${fmtPct(ret, 1)}</b>${c.open ? "" : `<span class="call-lock">🔒</span>`}${more}
+    </div>`;
+  }).join("");
+}
+// Every call on a name, oldest first: the stock's detail view shows this list (the table row shows the newest).
+function callsFull(tk, livePx) {
+  return callsFor(tk).map((c) => {
+    const ret = c.open && livePx && c.start_price ? (livePx / c.start_price - 1) * 100 : c.return_pct;
+    const when = c.open ? `${c.start_date} → now` : `${c.start_date} to ${c.end_date}`;
+    return `<div class="call-line ${c.open ? "open" : "closed"}">
+      <span class="badge sm ${verdictSlug(c.verdict)}">${vAbbr(c.verdict)}</span>
+      <span class="call-when">${when} · $${c.start_price}${c.open ? "" : ` to $${c.exit_price}`}</span>
       <b class="${signClass(ret)}">${fmtPct(ret, 1)}</b>${c.open ? "" : `<span class="call-lock">🔒</span>`}
     </div>`;
   }).join("");
@@ -1027,6 +1046,42 @@ function peCell(x) {
     ? ` <span class="pe-cyc" title="Cyclical — DCF anchored on forward, not trailing">↻</span>` : "";
   return `<span class="pe-cell ${cls}">${tStr}<span class="pe-arrow">→</span>${fStr}</span>${cyc}`;
 }
+/* Sector P/E (2026-12-03, owner: "P/E ratio and then the sector's P/E ratio"): the median trailing and forward
+   P/E of the listed stocks in the same sector group (the groups The Map uses). Median, so one extreme multiple
+   cannot move it; a company with no positive P/E is left out; under five companies shows no figure. */
+let _secPE = null, _secPEFor = null;
+// A sector label the page's groups do not know ("Technology-EMS", "Telecom-Towers") is grouped by its first word.
+function peGroup(sec) {
+  const g = sectorGroup(sec);
+  if (g !== sec || !sec || sec.indexOf("-") < 0) return g;
+  return sectorGroup(sec.split("-")[0]);
+}
+function sectorPEMap() {
+  if (_secPE && _secPEFor === DATA) return _secPE;
+  const acc = {};
+  for (const x of (DATA.universe || [])) {
+    const g = peGroup(x.sector);
+    const a = acc[g] || (acc[g] = { t: [], f: [] });
+    if (x.trailing_pe > 0) a.t.push(x.trailing_pe);
+    if (x.forward_pe > 0) a.f.push(x.forward_pe);
+  }
+  const med = (v) => { if (v.length < 5) return null; const s = [...v].sort((p, q) => p - q), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  _secPE = {};
+  for (const g in acc) _secPE[g] = { t: med(acc[g].t), f: med(acc[g].f), nt: acc[g].t.length, nf: acc[g].f.length };
+  _secPEFor = DATA;
+  return _secPE;
+}
+// A holdings row can carry no sector of its own (LLY, ASML): the listed row for the same ticker has it.
+function secOf(x) { if (x.sector) return x.sector; const u = (DATA.universe || []).find((r) => r.ticker === x.ticker); return u ? u.sector : ""; }
+function sectorPEOf(x) { return sectorPEMap()[peGroup(secOf(x))] || null; }
+function sectorPECell(x) {
+  const g = peGroup(secOf(x)), m = sectorPEOf(x);
+  if (!m || (m.t == null && m.f == null)) return `<span class="muted" title="${esc((g || "This sector") + ": fewer than five listed companies with a P/E, so no sector figure")}">N/A</span>`;
+  const tip = `${g}: median of ${m.nt} listed stocks (last 12 months) and ${m.nf} (next year's estimate)`;
+  return `<span class="pe-cell pe-sector" title="${esc(tip)}">${m.t != null ? fmtNum(m.t, 1) : "—"}<span class="pe-arrow">→</span>${m.f != null ? fmtNum(m.f, 1) : "—"}</span>`;
+}
+function sectorPESort(x) { const m = sectorPEOf(x); return m ? (m.f != null ? m.f : (m.t != null ? m.t : 1e6)) : 1e6; }
+const PE_SORT = (x) => (x.forward_pe != null ? x.forward_pe : (x.trailing_pe != null ? x.trailing_pe : 1e6));
 
 /* ---------- render: Universe table ---------- */
 // Extended-hours quotes (2026-08-11, redesigned 2026-08-12 after user feedback "I don't
@@ -1108,7 +1163,8 @@ const U_COLS = [
   { key: "qarp", label: "QARP", fmt: (x) => `<span class="qarp-cell">${fmtNum(x.qarp, 1)}</span>` },
   { key: "dcf", label: "DCF", fmt: (x) => fmtNum(x.dcf, 1) },
   { key: "pe", label: "P/E t→f", align: "left", fmt: (x) => peCell(x),
-    sortVal: (x) => (x.forward_pe != null ? x.forward_pe : (x.trailing_pe != null ? x.trailing_pe : 1e6)) },
+    sortVal: PE_SORT },
+  { key: "sector_pe", label: "Sector P/E", align: "left", fmt: (x) => sectorPECell(x), sortVal: (x) => sectorPESort(x) },
   { key: "mech", label: "Q /105", fmt: (x) => x.mech },
   { key: "verdict", label: "Verdict", align: "left", fmt: (x) => verdictBadge(x.verdict) + reviewTag(x), sortVal: (x) => VERDICT_ORDER.indexOf(x.verdict) },
   { key: "gate", label: "Gate", fmt: (x) => momGate(x),
@@ -1229,7 +1285,7 @@ function renderUniverseTable() {
   }).join("")}</tr>`;
   document.querySelector("#u-table tbody").innerHTML = rows.map((x) => `
     <tr data-ticker="${x.ticker}" class="${moveRowCls(x)}"${moveRowTitle(x) ? ` title="${moveRowTitle(x)}"` : ""}>${uCols.map((c) =>
-      `<td class="${c.align === "left" ? "left" : ""}">${c.fmt(x)}</td>`).join("")}</tr>`).join("");
+      `<td class="${c.align === "left" ? "left" : ""}" data-k="${c.key}">${c.fmt(x)}</td>`).join("")}</tr>`).join("");
 
   document.getElementById("u-count").textContent = `${rows.length} of ${list.length}`;
   paintFreshLines();
@@ -1266,6 +1322,8 @@ const P_COLS = [
       : (!privUnlocked() && x.div_rate ? lockUSD() : `<span class="muted">N/A</span>`),
     sortVal: (x) => (x.div_income != null ? x.div_income : x.div_rate || 0) },
   { key: "qarp", label: "QARP", fmt: (x) => `<span class="qarp-cell">${fmtNum(x.qarp, 1)}</span>` },
+  { key: "pe", label: "P/E t→f", align: "left", fmt: (x) => peCell(x), sortVal: PE_SORT },
+  { key: "sector_pe", label: "Sector P/E", align: "left", fmt: (x) => sectorPECell(x), sortVal: (x) => sectorPESort(x) },
   { key: "verdict", label: "Verdict", align: "left", fmt: (x) => verdictBadge(x.verdict) + reviewTag(x), sortVal: (x) => VERDICT_ORDER.indexOf(x.verdict) },
   // Gate + X Pulse joined the holdings table 2026-09-08 (user ask) — same renderers and
   // sort logic as the universe table; portfolio rows already carry mom/catalyst/pulse.
@@ -1626,7 +1684,7 @@ function renderPortfolioTable() {
   paintFreshLines();
   document.querySelector("#p-table tbody").innerHTML = rows.map((x) => `
     <tr data-ticker="${x.ticker}" class="${moveRowCls(x)}"${moveRowTitle(x) ? ` title="${moveRowTitle(x)}"` : ""}>${pCols.map((c) =>
-      `<td class="${c.align === "left" ? "left" : ""}">${c.fmt(x)}</td>`).join("")}</tr>`).join("");
+      `<td class="${c.align === "left" ? "left" : ""}" data-k="${c.key}">${c.fmt(x)}</td>`).join("")}</tr>`).join("");
   document.querySelectorAll("#p-table thead th").forEach((th) =>
     th.addEventListener("click", (e) => {
       if (e.target.closest(".info-btn")) return; // tapping the ⓘ shouldn't sort
@@ -1724,6 +1782,7 @@ function openDrawer(ticker) {
       </div>` : ""}
     ${ab && ab.desc ? `<h4>What the company does</h4><div class="dcf-note">${esc(ab.desc)}</div>` : ""}
 
+    ${callsFor(ticker).length ? `<h4>Calls on this stock <span class="muted" style="font-weight:400">(each rating, the dates it stood, and the price move over them)</span></h4><div class="calls-full">${callsFull(ticker, (x || p || {}).price)}</div>` : ""}
     ${has(d.dcf_note) ? `<h4>DCF / thesis note</h4><div class="dcf-note">${publicNote(d.dcf_note)}</div>` : ""}
     ${bzHoldingNewsHtml(ticker)}
     <section id="drawer-pulse" class="drawer-pulse"></section>

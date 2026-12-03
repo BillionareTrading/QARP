@@ -1451,7 +1451,7 @@ tbody tr:hover { background: var(--surface-2); }
 .pulse-counts { font-size: 11.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 /* Sector column: hard cap — mapping should keep labels short, but never let a stray
    long label widen the whole column again (full name on hover). */
-#u-table td:nth-child(3) span { display: inline-block; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+#u-table td[data-k="sector"] span { display: inline-block; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 
 /* ===== Mobile clean-up pass (2026-07-08, <=640px): compact chrome, core-column tables ===== */
 @media (max-width: 640px) {
@@ -1474,29 +1474,34 @@ tbody tr:hover { background: var(--surface-2); }
   .subtabs::-webkit-scrollbar { display: none; }
   .subtab { white-space: nowrap; font-size: 12.5px; }
 
-  /* D. Holdings table: core read only (Name · Price · Value · Unrlzd% · Verdict);
-     the other 8 columns are desktop detail — 1295px of table in a 343px window
-     meant the P/L and verdict lived 3 blind swipes away. */
-  #p-table th:nth-child(3), #p-table td:nth-child(3),
-  #p-table th:nth-child(4), #p-table td:nth-child(4),
-  #p-table th:nth-child(5), #p-table td:nth-child(5),
-  #p-table th:nth-child(7), #p-table td:nth-child(7),
-  #p-table th:nth-child(9), #p-table td:nth-child(9),
-  #p-table th:nth-child(10), #p-table td:nth-child(10),
-  #p-table th:nth-child(11), #p-table td:nth-child(11),
-  #p-table th:nth-child(13), #p-table td:nth-child(13) { display: none; }
+  /* D. Holdings table: core read only (Name · Price · Value · Unrlzd% · Verdict · X Pulse · Calls).
+     Hidden by column name since 2026-12-03: the old rule counted columns, so it hid the wrong ones
+     whenever the pre-market column was on or a column was added. */
+  #p-table [data-key="avgcost"], #p-table [data-k="avgcost"],
+  #p-table [data-key="day_pct"], #p-table [data-k="day_pct"],
+  #p-table [data-key="ext"], #p-table [data-k="ext"],
+  #p-table [data-key="shares"], #p-table [data-k="shares"],
+  #p-table [data-key="gain"], #p-table [data-k="gain"],
+  #p-table [data-key="weight_pct"], #p-table [data-k="weight_pct"],
+  #p-table [data-key="div_income"], #p-table [data-k="div_income"],
+  #p-table [data-key="qarp"], #p-table [data-k="qarp"],
+  #p-table [data-key="pe"], #p-table [data-k="pe"],
+  #p-table [data-key="sector_pe"], #p-table [data-k="sector_pe"],
+  #p-table [data-key="gate"], #p-table [data-k="gate"] { display: none; }
   #p-table td, #p-table th { padding: 9px 7px; font-size: 12.5px; }
 
   /* E. Universe table: Name · Price · QARP · Verdict · Gate. */
-  #u-table th:nth-child(1), #u-table td:nth-child(1),
-  #u-table th:nth-child(3), #u-table td:nth-child(3),
-  #u-table th:nth-child(5), #u-table td:nth-child(5),
-  #u-table th:nth-child(6), #u-table td:nth-child(6),
-  #u-table th:nth-child(8), #u-table td:nth-child(8),
-  #u-table th:nth-child(9), #u-table td:nth-child(9),
-  #u-table th:nth-child(10), #u-table td:nth-child(10),
-  #u-table th:nth-child(13), #u-table td:nth-child(13),
-  #u-table th:nth-child(14), #u-table td:nth-child(14) { display: none; }
+  #u-table [data-key="rank"], #u-table [data-k="rank"],
+  #u-table [data-key="sector"], #u-table [data-k="sector"],
+  #u-table [data-key="day_pct"], #u-table [data-k="day_pct"],
+  #u-table [data-key="ext"], #u-table [data-k="ext"],
+  #u-table [data-key="div"], #u-table [data-k="div"],
+  #u-table [data-key="dcf"], #u-table [data-k="dcf"],
+  #u-table [data-key="pe"], #u-table [data-k="pe"],
+  #u-table [data-key="sector_pe"], #u-table [data-k="sector_pe"],
+  #u-table [data-key="mech"], #u-table [data-k="mech"],
+  #u-table [data-key="catalyst"], #u-table [data-k="catalyst"],
+  #u-table [data-key="calls"], #u-table [data-k="calls"] { display: none; }
 
   /* info (ⓘ) buttons are tap-noise at this size and push the 5-col tables past 375px */
   #p-table .info-btn, #u-table .info-btn { display: none; }
@@ -2207,3 +2212,28 @@ table.cc-table td.cc-why { white-space: normal; min-width: 280px; max-width: 680
 .p-alloc > .card { padding-bottom: 14px; }
 @media (max-width: 1100px) { .p-alloc { grid-template-columns: 1fr 1fr; } .p-alloc > .card:first-child { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .p-alloc { grid-template-columns: 1fr; } }
+
+/* ===== Dense rows for the two stock tables (2026-12-03, owner: "a lot of white space ... reduce them") =====
+   One line a row on a wide screen: the company name sits beside the ticker, the X Pulse bar beside its count,
+   and the Calls cell shows the newest call. Phone widths keep their own rules above. */
+.pe-sector { font-weight: 500; color: var(--ink-2); }
+.call-more { color: var(--ink-3); font-size: 10px; margin-left: 2px; cursor: help; white-space: nowrap; }
+.calls-full .call-line { padding: 2px 0; }
+@media (min-width: 641px) {
+  #p-table, #u-table { font-size: 12.5px; }
+  #p-table thead th, #u-table thead th { padding: 6px 6px; font-size: 10.5px; }
+  #p-table tbody td, #u-table tbody td { padding: 3px 6px; line-height: 1.3; vertical-align: middle; }
+  #p-table tbody td > *, #u-table tbody td > * { vertical-align: middle; }
+  #p-table .tick, #u-table .tick { display: inline-flex; align-items: baseline; gap: 6px; }
+  #p-table .tick .name, #u-table .tick .name { display: inline-block; max-width: 128px; font-size: 11px; white-space: nowrap; }
+  #u-table .tick .name { max-width: 104px; }
+  #p-table .call-line, #u-table .call-line { padding: 0; gap: 5px; }
+  #u-table .div-yld { display: inline; margin: 0 0 0 5px; font-size: 10px; }
+  #p-table .xp-cell, #u-table .xp-cell { display: inline-flex; align-items: center; flex-wrap: wrap; column-gap: 5px; min-width: 118px; max-width: 170px; }
+  #p-table .xp-bar, #u-table .xp-bar { width: 26px; height: 5px; flex: none; }
+  #p-table .xp-sub, #u-table .xp-sub, #p-table .xp-ev, #u-table .xp-ev { margin-top: 0; line-height: 1.25; }
+  #p-table .xp-ev, #u-table .xp-ev { flex-basis: 100%; }
+  #p-table .xp-go, #u-table .xp-go { padding: 0 7px; font-size: 10px; line-height: 15px; }
+  #p-table .xp-go + .xp-ev, #u-table .xp-go + .xp-ev { flex-basis: auto; }
+  #p-table .xp-cell:has(.xp-go), #u-table .xp-cell:has(.xp-go) { flex-wrap: nowrap; }
+}
