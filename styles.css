@@ -2237,3 +2237,51 @@ table.cc-table td.cc-why { white-space: normal; min-width: 280px; max-width: 680
   #p-table .xp-go + .xp-ev, #u-table .xp-go + .xp-ev { flex-basis: auto; }
   #p-table .xp-cell:has(.xp-go), #u-table .xp-cell:has(.xp-go) { flex-wrap: nowrap; }
 }
+
+/* ===== Daily Movers tab (2026-12-05): same sheet as Estimates (.ed-*), plus the few pieces below ===== */
+.mv-pad { padding: 6px 10px 7px; border-bottom: 1px solid var(--line); }
+.mv-line { font: 400 12.5px/1.6 var(--sans); color: var(--ink); }
+.mv-line b { font-family: var(--mono); font-weight: 700; font-size: 12px; }
+.mv-ix { display: inline-block; margin-right: 16px; white-space: nowrap; }
+.mv-note { padding: 7px 10px 2px; border-bottom: 1px solid var(--line); max-width: 980px; }
+.mv-note p { margin: 0 0 7px; font: 400 13px/1.5 var(--sans); color: var(--ink); }
+.mv-note p.mv-srcs, .mv-foot { font: 400 11.5px/1.5 var(--sans); color: var(--ink-2); }
+.mv-foot { padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.mv-sheet > .mv-foot:last-child { border-bottom: 0; }
+.mv-two { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(300px, 2fr); border-bottom: 1px solid var(--line); }
+.mv-two > div + div { border-left: 1px solid var(--line); }
+.mv-two .mv-foot { border-bottom: 0; border-top: 1px solid var(--line-2); }
+table.mv-small > tbody > tr:last-child > td { border-bottom: 0; }
+table.mv-sec { min-width: 640px; } table.mv-hist { min-width: 980px; } table.mv-t { min-width: 900px; }
+table.ed-t > tbody > tr > td.pos { color: var(--pos); } table.ed-t > tbody > tr > td.neg { color: var(--neg); }
+.mv-sheet table.ed-t > tbody > tr > td:not(.num) { text-align: left; }
+table.mv-t > tbody > tr > td.mv-why { white-space: normal; font: 400 12px/1.4 var(--sans); color: var(--ink); min-width: 340px; }
+table.mv-t > tbody > tr > td.mv-cause { white-space: normal; min-width: 130px; font: 600 11px/1.3 var(--sans); }
+table.mv-t > tbody > tr > td { vertical-align: top; }
+.mv-src { color: var(--ink-2); } .mv-src a { color: var(--brand); }
+.mv-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 10px; border-bottom: 1px solid var(--line); align-items: center; }
+.mv-chip { font: 600 10.5px/1.5 var(--mono); padding: 1px 8px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.mv-chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.mv-gap { width: 10px; }
+#mv-pick { font: 600 10.5px var(--mono); padding: 1px 4px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: var(--ink); }
+@media (max-width: 640px) {
+  .mv-two { grid-template-columns: 1fr; } .mv-two > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .mv-sheet .ed-head, .mv-sheet .ed-sec { flex-direction: column; gap: 2px; } .mv-sheet .ed-sec p, .mv-sheet .ed-head .ed-src { text-align: left; white-space: normal; }
+  /* sectors: fit the screen (the fund column is dropped, the name wraps) */
+  table.mv-sec { min-width: 0; table-layout: auto; }
+  table.mv-sec > thead > tr > th, table.mv-sec > tbody > tr > td { padding: 4px 3px; font-size: 10.5px; }
+  table.mv-sec > thead > tr > th { white-space: normal; font-size: 8.5px; letter-spacing: 0; vertical-align: bottom; }
+  table.mv-sec > tbody > tr > td:first-child { white-space: normal; max-width: 118px; position: static; }
+  table.mv-sec > thead > tr > th:nth-child(8), table.mv-sec > tbody > tr > td:nth-child(8) { display: none; }
+  table.mv-sec .ed-n { display: block; margin-left: 0; }
+  /* movers: one stock a block: ticker, company, move / cause, sector / the evidence */
+  .mv-wrap { max-height: none; overflow: visible; }
+  table.mv-t { min-width: 0; display: block; } table.mv-t > thead { display: none; } table.mv-t > tbody { display: block; }
+  table.mv-t > tbody > tr { display: grid; grid-template-columns: auto 1fr auto; column-gap: 8px; row-gap: 1px; padding: 6px 10px; border-bottom: 1px solid var(--line-2); }
+  table.mv-t > tbody > tr > td { border: 0; padding: 0; position: static; box-shadow: none; background: transparent; min-width: 0; }
+  table.mv-t > tbody > tr > td:nth-child(2) { max-width: none; }
+  table.mv-t > tbody > tr > td:nth-child(4) { grid-column: 3; grid-row: 2; color: var(--ink-3); font-size: 10.5px; text-align: right; }
+  table.mv-t > tbody > tr > td.mv-cause { grid-column: 1 / span 2; grid-row: 2; min-width: 0; }
+  table.mv-t > tbody > tr > td.mv-why { grid-column: 1 / -1; grid-row: 3; min-width: 0; font-size: 12.5px; }
+  table.mv-hist > tbody > tr > td:first-child { white-space: nowrap; }
+}

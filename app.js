@@ -2182,6 +2182,7 @@ function initTabs() {
       if (t.dataset.tab === "universe") { resumeUniverseCycler(); syncUniverseHScroll(); } else pauseUniverseCycler();
       if (t.dataset.tab === "charts") enterCharts(); else leaveCharts();
       if (t.dataset.tab === "estimates") enterEstimates();
+      if (t.dataset.tab === "movers") enterMovers();
     }));
 }
 
@@ -6907,6 +6908,107 @@ function renderEstimates() {
 }
 
 function enterEstimates() { renderEstimates(); }
+
+/* ---------- Daily Movers tab (2026-12-05, owner: "study all the stocks that move ... 0-5% and 5-10% 10-20% and 20%+
+   in a single day ... up and down ... is it the sector, is it reports, is it rumors, is it earnings").
+   Reads movers.json, published by the build repo's movers.yml whenever the daily movers routine pushes a new
+   session (movers/site.json there; method in movers/METHOD.md). Public facts only: prices, filings, headlines. */
+let MOVERS = null, MV_DAY = 0, MV_CAUSE = "all", MV_DIR = "all", MV_LOADING = false;
+const MV_SIZES = ["20%+", "10-20%", "5-10%", "0-5%"];
+function mvPct(v, nd) { return v == null ? "n/a" : (v > 0 ? "+" : "") + Number(v).toFixed(nd == null ? 2 : nd) + "%"; }
+function mvCls(v) { return v == null || v === 0 ? "" : v > 0 ? "pos" : "neg"; }
+function mvDate(s) {
+  const d = new Date(s + "T12:00:00Z");
+  return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+function mvAge(made) {
+  const t = Date.parse(String(made || "").replace(" ", "T").replace("Z", ":00Z"));
+  if (!t) return "";
+  const h = (Date.now() - t) / 3600000;
+  return h < 1 ? "under an hour ago" : h < 48 ? Math.round(h) + " hours ago" : Math.round(h / 24) + " days ago";
+}
+async function enterMovers() {
+  const el = document.getElementById("mv-body");
+  if (!el) return;
+  if (MOVERS) { renderMovers(); return; }
+  if (MV_LOADING) return;
+  MV_LOADING = true;
+  try {
+    const r = await fetch(`movers.json?cb=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    MOVERS = await r.json();
+    renderMovers();
+  } catch (e) {
+    el.innerHTML = `<p class="muted" style="padding:24px 0">The daily movers record could not be loaded. It is written after each New York close.</p>`;
+  } finally { MV_LOADING = false; }
+}
+function renderMovers() {
+  const el = document.getElementById("mv-body");
+  if (!el || !MOVERS) return;
+  const days = MOVERS.days || [];
+  if (!days.length) { el.innerHTML = `<p class="muted" style="padding:24px 0">No session has been recorded yet.</p>`; return; }
+  const full = days.filter((x) => x.movers);
+  if (MV_DAY >= full.length) MV_DAY = 0;
+  const d = full[MV_DAY], c = d.counts, a = d.all, b = d.bench, LAB = Object.fromEntries(MOVERS.labels);
+  const up5 = c["up 5-10%"] + c["up 10-20%"] + c["up 20%+"], dn5 = c["down 5-10%"] + c["down 10-20%"] + c["down 20%+"];
+  const pick = `<select id="mv-pick" title="Choose a session">${full.map((x, i) => `<option value="${i}"${i === MV_DAY ? " selected" : ""}>${esc(mvDate(x.date))}</option>`).join("")}</select>`;
+  const head = `<div class="ed-head"><span>Daily movers · price session <b>${esc(mvDate(d.date))}</b> (New York close) · written ${esc(d.made_at)}, ${esc(mvAge(d.made_at))}</span>
+    <span class="ed-src">Session ${pick}</span></div>`;
+  const sec = (title, note) => `<div class="ed-sec"><h3>${title}</h3><p>${note || ""}</p></div>`;
+  const idx = Object.keys(b).map((k) => `<span class="mv-ix">${esc(k)} <b class="${mvCls(b[k])}">${mvPct(b[k])}</b></span>`).join("");
+  const day = `<div class="mv-line">${idx}</div>
+    <div class="mv-line">Of <b>${d.priced}</b> listed stocks, <b class="pos">${a.up}</b> rose and <b class="neg">${a.down}</b> fell. The median stock moved <b class="${mvCls(a.median)}">${mvPct(a.median)}</b>.
+    <b>${up5 + dn5}</b> moved 5% or more: <b class="pos">${up5}</b> up, <b class="neg">${dn5}</b> down.</div>`;
+  const note = d.note && d.note.why
+    ? `<div class="mv-note">${d.note.why.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}${(d.note.sources || []).length ? `<p class="mv-srcs">Sources: ${d.note.sources.map(esc).join("; ")}.</p>` : ""}</div>`
+    : `<div class="ed-empty">No one has written up this session. The figures below are complete; the causes are an automatic first pass.</div>`;
+  const bRows = MV_SIZES.map((s) => `<tr><td>${s}</td><td class="num pos">${c["up " + s]}</td><td class="num neg">${c["down " + s]}</td></tr>`).join("")
+    + `<tr><td>Unchanged</td><td class="num" colspan="2" style="text-align:center">${c["unchanged"]}</td></tr>`;
+  const buckets = `<table class="ed-t mv-small"><thead><tr><th>One-day move</th><th class="num">Up</th><th class="num">Down</th></tr></thead><tbody>${bRows}</tbody></table>`;
+  const cRows = MOVERS.labels.map(([k, lab]) => { const x = d.causes[k]; const n = x.up + x.down;
+    return `<tr class="ed-r mv-c${MV_CAUSE === k ? " open" : ""}" data-c="${k}" title="Show only these stocks below"><td>${esc(lab)}</td><td class="num pos">${x.up}</td><td class="num neg">${x.down}</td><td class="num"><b>${n}</b></td></tr>`; }).join("");
+  const drv = Object.entries(d.drivers || {}).map(([k, v]) => `${v} were in a sector moved by ${esc((LAB[k] || k).charAt(0).toLowerCase() + (LAB[k] || k).slice(1))}`).join(", ");
+  const nSec = d.causes.sector.up + d.causes.sector.down;
+  const unread = d.movers.length - d.read;
+  const causes = `<table class="ed-t mv-small"><thead><tr><th>Cause of the moves of 5% or more</th><th class="num">Up</th><th class="num">Down</th><th class="num">Total</th></tr></thead><tbody>${cRows}</tbody></table>
+    ${drv ? `<div class="mv-foot">Of the ${nSec} stocks that moved with their sector, ${drv}.</div>` : ""}
+    ${unread ? `<div class="mv-foot">${unread} of these causes are an automatic first pass from filings, dates and headline words. Nobody read the evidence.</div>` : ""}`;
+  const sRow = (s, grp) => `<tr><td>${esc(s.name)}${grp ? ` <span class="ed-n">group across sectors</span>` : ""}</td><td class="num">${s.n}</td><td class="num ${mvCls(s.median)}">${mvPct(s.median)}</td><td class="num pos">${s.up}</td><td class="num neg">${s.down}</td><td class="num pos">${s.up5}</td><td class="num neg">${s.down5}</td><td>${s.etf ? `${esc(s.etf)} <span class="${mvCls(s.etf_move)}">${mvPct(s.etf_move)}</span>` : ""}</td></tr>`;
+  const sectors = `<div class="ed-wrap"><table class="ed-t mv-sec"><thead><tr><th>Sector</th><th class="num">Stocks</th><th class="num">Median move</th><th class="num">Up</th><th class="num">Down</th><th class="num">Up 5%+</th><th class="num">Down 5%+</th><th>Sector fund</th></tr></thead>
+    <tbody>${d.sectors.map((s) => sRow(s)).join("")}${(d.groups || []).map((s) => sRow(s, true)).join("")}</tbody></table></div>`;
+  const listed = new Set(((typeof DATA !== "undefined" && DATA && DATA.universe) || []).map((u) => u.ticker));
+  const rows = d.movers.filter((m) => (MV_CAUSE === "all" || m.c === MV_CAUSE) && (MV_DIR === "all" || (MV_DIR === "up") === (m.m > 0)));
+  const mRow = (m) => `<tr${listed.has(m.t) ? ` class="ed-r mv-r" data-tk="${esc(m.t)}"` : ""}><td><span class="ed-tk">${esc(m.t)}</span></td><td class="ed-nm" title="${esc(m.n)}">${esc(m.n)}</td>
+    <td class="num ${mvCls(m.m)}"><b>${mvPct(m.m)}</b></td><td>${esc(m.s)}</td><td class="mv-cause">${esc(LAB[m.c] || m.c)}${m.by === "desk" ? "" : ` <span class="ed-n">first pass</span>`}</td>
+    <td class="mv-why">${esc(m.w)}${m.src ? ` <span class="mv-src">Source: ${m.l ? `<a href="${esc(m.l)}" target="_blank" rel="noopener">${esc(m.src)}</a>` : esc(m.src)}.</span>` : ""}</td></tr>`;
+  const chip = (k, lab, cur, attr) => `<button class="mv-chip${cur === k ? " on" : ""}" data-${attr}="${k}">${lab}</button>`;
+  const chips = `<div class="mv-chips">${chip("all", "Up and down", MV_DIR, "dir")}${chip("up", "Up", MV_DIR, "dir")}${chip("down", "Down", MV_DIR, "dir")}
+    <span class="mv-gap"></span>${chip("all", "Every cause", MV_CAUSE, "cause")}${MOVERS.labels.filter(([k]) => d.causes[k].up + d.causes[k].down).map(([k, lab]) => chip(k, esc(lab), MV_CAUSE, "cause")).join("")}</div>`;
+  const movers = `${chips}<div class="ed-wrap mv-wrap"><table class="ed-t mv-t"><thead><tr><th>Ticker</th><th>Company</th><th class="num">One-day move</th><th>Sector</th><th>Cause</th><th>What the evidence says</th></tr></thead>
+    <tbody>${rows.length ? rows.map(mRow).join("") : `<tr><td colspan="6">No stock matches.</td></tr>`}</tbody></table></div>`;
+  const hRow = (x) => { const cc = x.counts, u = cc["up 5-10%"] + cc["up 10-20%"] + cc["up 20%+"], dn = cc["down 5-10%"] + cc["down 10-20%"] + cc["down 20%+"];
+    return `<tr><td>${esc(mvDate(x.date).replace(/, \d{4}$/, "").replace(",", ""))}</td><td class="num ${mvCls(x.bench["S&P 500"])}">${mvPct(x.bench["S&P 500"])}</td><td class="num ${mvCls(x.all.median)}">${mvPct(x.all.median)}</td><td class="num pos">${x.all.up}</td><td class="num neg">${x.all.down}</td><td class="num pos">${u}</td><td class="num neg">${dn}</td>${MOVERS.labels.map(([k]) => `<td class="num">${x.causes[k].up + x.causes[k].down}</td>`).join("")}<td>${x.read === u + dn ? "a reader" : x.read ? "a reader, in part" : "rules only"}</td></tr>`; };
+  const hist = `<div class="ed-wrap"><table class="ed-t mv-hist"><thead><tr><th>Session</th><th class="num">S&amp;P 500</th><th class="num">Median stock</th><th class="num">Up</th><th class="num">Down</th><th class="num">Up 5%+</th><th class="num">Down 5%+</th>${MOVERS.labels.map(([k, lab]) => `<th class="num" title="${esc(lab)}">${esc({ earnings: "Earnings", filing: "Filing", analyst: "Analyst", news: "News", rumor: "Rumor", sector: "Sector", market: "Market", none: "No cause" }[k] || lab)}</th>`).join("")}<th title="A reader went through the evidence for each stock, or the causes are an automatic first pass from filings, dates and headline words">Causes named by</th></tr></thead><tbody>${days.map(hRow).join("")}</tbody></table></div>`;
+  const covers = `<div class="mv-foot"><b>What this covers.</b> The ${d.listed} stocks listed on this site, not every stock in the market; ${d.priced} had a price for both sessions${(d.no_price || []).length ? ` (no price: ${d.no_price.map(esc).join(", ")})` : ""}${(d.left_out || []).length ? `; ${d.left_out.map(esc).join(", ")} trades on another market's calendar and is left out` : ""}.
+    A move is the session's closing price against the previous session's close (${esc(mvDate(d.prev))}), from Yahoo's daily prices. ${esc(d.check || "")}
+    A cause is named only from evidence read for that session: a filing with its time, a report date, an analyst's change, a headline. Where none was found the cause is "No cause found".
+    The 0-5% moves are counted, not explained one by one: most small moves have no cause of their own.${(d.gaps || []).length ? ` Evidence that could not be read: ${d.gaps.map(esc).join("; ")}.` : ""} This is a record of what happened, not advice to buy or sell.</div>`;
+  el.innerHTML = `<div class="ed-sheet mv-sheet">${head}
+    ${sec("The day", "Index moves and how many listed stocks rose and fell")}<div class="mv-pad">${day}</div>
+    ${sec("Why the market moved", "Written from the evidence read after the close")}${note}
+    ${sec("Buckets and causes", "Every listed stock by the size of its one-day move; tap a cause to list its stocks")}<div class="mv-two"><div>${buckets}</div><div>${causes}</div></div>
+    ${sec("Sectors", "Listed stocks in each sector, with the sector's exchange-traded fund as a yardstick")}${sectors}
+    ${sec(`Stocks that moved 5% or more · ${rows.length}${rows.length === d.movers.length ? "" : " of " + d.movers.length}`, "Largest rise first; tap a stock for its page")}${movers}
+    ${sec("Recent sessions", "The same counts for each session on record")}${hist}
+    ${covers}</div>`;
+  const p = document.getElementById("mv-pick");
+  if (p) p.addEventListener("change", () => { MV_DAY = +p.value; MV_CAUSE = "all"; MV_DIR = "all"; renderMovers(); });
+  el.querySelectorAll(".mv-chip[data-dir]").forEach((x) => x.addEventListener("click", () => { MV_DIR = x.dataset.dir; renderMovers(); }));
+  el.querySelectorAll(".mv-chip[data-cause]").forEach((x) => x.addEventListener("click", () => { MV_CAUSE = x.dataset.cause; renderMovers(); }));
+  el.querySelectorAll("tr.mv-c").forEach((x) => x.addEventListener("click", () => { MV_CAUSE = MV_CAUSE === x.dataset.c ? "all" : x.dataset.c; renderMovers(); }));
+  el.querySelectorAll("tr.mv-r").forEach((x) => x.addEventListener("click", (ev) => { if (ev.target.closest("a")) return; if (typeof openDrawer === "function") openDrawer(x.dataset.tk); }));
+}
+
 function openEstimates(tk) {
   const btn = document.querySelector('.tab[data-tab="estimates"]');
   if (btn && !btn.classList.contains("active")) btn.click();
