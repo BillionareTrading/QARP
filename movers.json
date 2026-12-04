@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-04 23:18Z",
+ "made_at": "2026-12-04 23:43Z",
  "labels": [
   [
    "earnings",
@@ -1425,7 +1425,7 @@
   {
    "date": "2026-12-03",
    "prev": "2026-12-02",
-   "made_at": "2026-12-04 23:17Z",
+   "made_at": "2026-12-04 23:40Z",
    "bench": {
     "S&P 500": 0.06,
     "Nasdaq Composite": 0.34,
@@ -1460,16 +1460,16 @@
      "down": 4
     },
     "filing": {
-     "up": 2,
-     "down": 1
+     "up": 0,
+     "down": 0
     },
     "analyst": {
      "up": 1,
-     "down": 1
+     "down": 0
     },
     "news": {
-     "up": 0,
-     "down": 0
+     "up": 2,
+     "down": 2
     },
     "rumor": {
      "up": 0,
@@ -1488,8 +1488,17 @@
      "down": 8
     }
    },
-   "read": 0,
-   "note": null,
+   "read": 59,
+   "note": {
+    "why": "The day was narrow. The S&P 500 rose 0.06% and the Nasdaq Composite 0.34%; the equal-weight S&P 500 fund rose 0.15% and the median listed stock 0.42%, with 410 listed stocks up and 272 down. The Russell 2000 fell 0.09%.\n\nTwo groups carried the large moves. Chip stocks rose almost to a stock: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%), and 20 of them rose 5% or more. No source found today says what moved them. Cybersecurity software rose more: all 5 listed cybersecurity software stocks rose, median +15.37%, and Palo Alto Networks, CrowdStrike, Zscaler and Fortinet each rose more than 11%. A Barron's headline after the close calls it a \"quantum-triggered cybersecurity rally\"; its text could not be opened and no statement found today says what set it off, so those outside the industry yardstick carry no cause.\n\nElsewhere, Financials (median -1.99%, 0 of 6 up) and Energy (median -1.14%, 9 of 43 up) fell; Materials (median +1.30%) and Industrials (median +0.83%) rose.\n\n59 listed stocks moved 5% or more, 45 up and 14 down. Five moves were earnings, all from reports made after Wednesday's close or before Thursday's open. The largest rise, Netskope +30.76%, followed its third-quarter report after Wednesday's close; the largest fall, Victoria's Secret -28.32%, followed its report before the open. Biogen rose 18.71% on mixed Phase 3 lupus results, and DexCom fell 15.92% after Medicare's draft coverage of glucose monitors came in narrower than expected.\n\nThis session was read a day late, so headlines were thin; where the evidence did not settle a cause, the record says no cause was found.",
+    "sources": [
+     "Barron's, \"CrowdStrike CEO Sold Stock—but Just Missed the Quantum-Triggered Cybersecurity Rally\"",
+     "GlobeNewswire, \"Netskope Announces Strong Third Quarter Fiscal 2027 Financial Results\"",
+     "MT Newswires, \"Victoria's Secret Shares Slump as Profit Forecasts Miss Market Estimates\"",
+     "GlobeNewswire, \"Biogen Announces Topline Phase 3 Results from the Litifilimab Program\"",
+     "Barron's, \"DexCom's Proposed Medicare Expansion Looks Like a Win—Until You Read the Fine Print\""
+    ]
+   },
    "sectors": [
     {
      "n": 6,
@@ -1621,10 +1630,10 @@
      "s": "Technology",
      "b": "up 20%+",
      "c": "earnings",
-     "w": "Results filed after the previous close (8-K, 2026-12-02 16:10 ET).",
-     "src": "SEC 8-K",
+     "w": "Netskope reported third-quarter results after the close on Dec 2 (8-K at 16:10 ET) and named a new chief financial officer; headlines cite a beat and strong guidance. Fifteen analysts raised their targets before the open.",
+     "src": "SEC 8-K (item 2.02), 2026-12-02 16:10 ET; GlobeNewswire, \"Netskope Announces Strong Third Quarter Fiscal 2027 Financial Results\"",
      "l": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/ntsk-20261202.htm",
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1633,11 +1642,11 @@
      "m": 18.71,
      "s": "Healthcare",
      "b": "up 10-20%",
-     "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 7 headlines on file, not read.",
-     "src": "",
-     "l": null,
-     "by": "rules",
+     "c": "news",
+     "w": "Biogen announced Phase 3 results for litifilimab before the open (06:55 ET): the study in skin lupus met its goal, the one in systemic lupus did not. The shares turned from an early fall to an 18.71% rise, its best day since 2022 (Barron's).",
+     "src": "GlobeNewswire, \"Biogen Announces Topline Phase 3 Results from the Litifilimab Program...\" (06:55 ET); Barron's, \"Biogen's Lupus Trial Hits a Snag—Yet the Stock Is Having Its Best Day Since 2022\"",
+     "l": "https://finance.yahoo.com/healthcare/articles/biogen-announces-topline-phase-3-115500634.html",
+     "by": "desk",
      "d": null
     },
     {
@@ -1647,10 +1656,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 1 headline on file, not read.",
+     "w": "No cause found inside the session. F5 announced it would buy Zenity, an AI agent security firm, at 18:00 ET, after the close, so that cannot explain the day's rise. Technology peers (median +0.20%) do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1660,10 +1669,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report or rating change found for the session, and its sector peers (Technology, median +0.20%) do not explain the move. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1673,10 +1682,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "sector",
-     "w": "No company news found. Software-Cybersecurity: 5 of 5 listed stocks rose, median +15.37%. Also: 10-Q filed after the previous close.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Listed cybersecurity software stocks rose together: 5 of 5 rose, median +15.37%. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off. Its 10-Q was filed after the close on Dec 2 (17:14 ET); no source ties the rise to it.",
+     "src": "Prices of listed peers (Software-Cybersecurity)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1686,10 +1695,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "sector",
-     "w": "No company news found. Software-Cybersecurity: 5 of 5 listed stocks rose, median +15.37%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Listed cybersecurity software stocks rose together: 5 of 5 rose, median +15.37%. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off.",
+     "src": "Prices of listed peers (Software-Cybersecurity)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1698,11 +1707,11 @@
      "m": 14.27,
      "s": "Technology",
      "b": "up 10-20%",
-     "c": "filing",
-     "w": "425 filed after the previous close, 2026-12-02 16:40 ET.",
-     "src": "SEC 425",
-     "l": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000255/stockadmineml12226.htm",
-     "by": "rules",
+     "c": "none",
+     "w": "Zscaler is being bought by CrowdStrike in a share deal (merger filings on Dec 2 and Dec 3), so its price follows CrowdStrike's, which rose 13.53% with no cause found. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off.",
+     "src": "",
+     "l": null,
+     "by": "desk",
      "d": null
     },
     {
@@ -1712,10 +1721,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 3 headlines on file, not read.",
+     "w": "No company filing, report or rating change found for the session, and its sector peers (Technology, median +0.20%) do not explain the move. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1725,10 +1734,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 3 headlines on file, not read.",
+     "w": "No company filing, report or rating change found for the session, and its sector peers (Technology, median +0.20%) do not explain the move. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1738,10 +1747,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1751,10 +1760,10 @@
      "s": "Semiconductors",
      "b": "up 10-20%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them. Goldman Sachs cut its target from $250 to $180 and kept its rating, which points the other way.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1764,10 +1773,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "sector",
-     "w": "No company news found. Software-Cybersecurity: 5 of 5 listed stocks rose, median +15.37%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Listed cybersecurity software stocks rose together: 5 of 5 rose, median +15.37%. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off.",
+     "src": "Prices of listed peers (Software-Cybersecurity)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1777,10 +1786,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 2 headlines on file, not read.",
+     "w": "No company filing, report or rating change found for the session, and its sector peers (Technology, median +0.20%) do not explain the move. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off. TD Cowen said during the session that a move to new encryption points to a multi-year security upgrade cycle and named Fortinet; that is commentary, not a rating change.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1790,10 +1799,10 @@
      "s": "Semiconductors",
      "b": "up 10-20%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1803,10 +1812,10 @@
      "s": "Technology",
      "b": "up 10-20%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 2 headlines on file, not read.",
+     "w": "No company filing, report or rating change found for the session, and Technology peers (median +0.20%) do not explain the move. Citigroup raised its target and kept its rating. A Barron's headline after the close refers to a \"quantum-triggered cybersecurity rally\", but its text could not be opened and no statement found today says what set it off.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1816,10 +1825,10 @@
      "s": "Consumer Staples",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1829,10 +1838,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semi-Equip: 10 of 10 listed stocks rose, median +4.76%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip equipment stocks rose together: 10 of 10 listed rose, median +4.76%. No source found today says what moved them.",
+     "src": "Prices of listed peers (Semi-Equip)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1842,10 +1851,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them. Goldman Sachs downgraded it to Neutral before the open, which points the other way.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1855,10 +1864,10 @@
      "s": "Technology",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 1 headline on file, not read.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1868,10 +1877,10 @@
      "s": "Consumer Staples",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 1 headline on file, not read.",
+     "w": "No cause found inside the session; Consumer Staples peers (median +0.47%) do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1881,10 +1890,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1894,10 +1903,10 @@
      "s": "Technology",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1907,10 +1916,10 @@
      "s": "Technology",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 4 headlines on file, not read.",
+     "w": "No cause found. Headlines were market-size reports and a piece on job cuts; Technology peers (median +0.20%) do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1920,10 +1929,10 @@
      "s": "Technology",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1933,10 +1942,10 @@
      "s": "Healthcare",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 3 headlines on file, not read.",
+     "w": "No cause found. Alnylam named a new chief commercialization officer before the open; no source ties the rise to it, and its biotech peers (median +1.59%) do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1946,10 +1955,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1959,10 +1968,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semis: 6 of 6 listed stocks rose, median +3.83%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Listed chip makers rose together: 6 of 6 rose, median +3.83%; all chip stocks: 54 of 57 rose, median +4.32%. No source found today says what moved them.",
+     "src": "Prices of listed peers (Semis)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1971,11 +1980,11 @@
      "m": 6.99,
      "s": "Healthcare",
      "b": "up 5-10%",
-     "c": "filing",
-     "w": "8-K filed after the previous close (other event), 2026-12-02 16:33 ET.",
-     "src": "SEC 8-K",
-     "l": "https://www.sec.gov/Archives/edgar/data/1845257/000119312526485304/d37504d8k.htm",
-     "by": "rules",
+     "c": "news",
+     "w": "LifeStance said at 09:32 ET that a third-party vendor had a cybersecurity incident; MT Newswires reported the shares rose after the company said the incident did not affect its operations.",
+     "src": "PR Newswire, \"LifeStance Health Group Statement on Cybersecurity Incident\" (09:32 ET); MT Newswires, \"Update: LifeStance Health Shares Rise After Company Says Cyber Incident Did Not Affect Operations\" (14:43 ET)",
+     "l": "https://finance.yahoo.com/markets/stocks/articles/lifestance-health-shares-rise-company-194320298.html",
+     "by": "desk",
      "d": null
     },
     {
@@ -1985,10 +1994,10 @@
      "s": "Technology",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No cause found. Suppliers to AI data centres rose only modestly (median +1.21%), short of the sector test, and Technology peers (median +0.20%) do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -1998,10 +2007,10 @@
      "s": "Communication",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2011,10 +2020,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2024,10 +2033,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2037,10 +2046,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2050,10 +2059,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2063,10 +2072,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semi-Equip: 10 of 10 listed stocks rose, median +4.76%.",
-     "src": "prices of listed peers",
+     "w": "Chip equipment stocks rose together: 10 of 10 listed rose, median +4.76%. No source found today says what moved them. Morgan Stanley cut its target from $339 to $248 before the open, which points the other way.",
+     "src": "Prices of listed peers (Semi-Equip)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2076,10 +2085,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2089,10 +2098,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "analyst",
-     "w": "Goldman Sachs upgraded (Neutral to Buy, target 1250 to 1100), 2026-12-03 08:12 ET.",
-     "src": "Yahoo analyst ratings",
+     "w": "Goldman Sachs upgraded Micron to Buy from Neutral before the open (08:12 ET) and cut its target from $1,250 to $1,100. Chip stocks rose broadly the same day.",
+     "src": "Goldman Sachs upgrade, 2026-12-03 08:12 ET; MT Newswires, \"Goldman Sachs Upgrades Micron Technology to Buy From Neutral\"",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2102,10 +2111,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2115,10 +2124,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%. Also: 6-K filed before the open.",
-     "src": "prices of listed peers",
+     "w": "Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them. It agreed to buy PICadvanced, a Portuguese photonics firm, before the open; no source ties the rise to it.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2128,10 +2137,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2141,10 +2150,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semi-Equip: 10 of 10 listed stocks rose, median +4.76%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip equipment stocks rose together: 10 of 10 listed rose, median +4.76%. No source found today says what moved them.",
+     "src": "Prices of listed peers (Semi-Equip)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2154,10 +2163,10 @@
      "s": "Industrials",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 1 headline on file, not read.",
+     "w": "No cause found. The only headline was an insider sale reported after the close; Industrials peers (median +0.83%) do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2167,10 +2176,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semi-Equip: 10 of 10 listed stocks rose, median +4.76%.",
-     "src": "prices of listed peers",
+     "w": "No company news found. Chip equipment stocks rose together: 10 of 10 listed rose, median +4.76%. No source found today says what moved them.",
+     "src": "Prices of listed peers (Semi-Equip)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2180,10 +2189,10 @@
      "s": "Semiconductors",
      "b": "up 5-10%",
      "c": "sector",
-     "w": "No company news found. Semiconductors: 54 of 57 listed stocks rose, median +4.32%. Also: 8-K filed after the previous close (other event).",
-     "src": "prices of listed peers",
+     "w": "Chip stocks rose together: 54 of 57 listed rose, median +4.32% (chip fund SMH +3.02%). No source found today says what moved them. It announced an additional $100 million buyback after the close on Dec 2; no source ties the rise to it.",
+     "src": "Prices of listed peers (Semiconductors)",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2193,10 +2202,10 @@
      "s": "Industrials",
      "b": "up 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No cause found. Suppliers to AI data centres rose only modestly (median +1.21%), short of the sector test, and Industrials peers (median +0.83%) do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2206,10 +2215,10 @@
      "s": "Technology",
      "b": "down 5-10%",
      "c": "earnings",
-     "w": "Results filed after the previous close (8-K, 2026-12-02 16:06 ET).",
-     "src": "SEC 8-K",
+     "w": "Snowflake reported third-quarter results after the close on Dec 2 (8-K at 16:06 ET) and fell the next day. Analysts mostly raised targets; Morgan Stanley cut its target from $470 to $435 and kept its rating.",
+     "src": "SEC 8-K (item 2.02), 2026-12-02 16:06 ET",
      "l": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/snow-20261202.htm",
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2219,10 +2228,10 @@
      "s": "Technology",
      "b": "down 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 1 headline on file, not read.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2232,10 +2241,10 @@
      "s": "Technology",
      "b": "down 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No cause found inside the session. Docusign reported results at 16:05 ET, after the close; that belongs to the next session.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2245,10 +2254,10 @@
      "s": "Healthcare",
      "b": "down 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2258,10 +2267,10 @@
      "s": "Healthcare",
      "b": "down 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2271,10 +2280,10 @@
      "s": "Consumer Disc.",
      "b": "down 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 1 headline on file, not read.",
+     "w": "No cause found. Barclays cut its target and kept its rating; no company news, and Consumer Disc. peers (median +0.10%) do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2283,11 +2292,11 @@
      "m": -7.06,
      "s": "Industrials",
      "b": "down 5-10%",
-     "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 6 headlines on file, not read.",
-     "src": "",
-     "l": null,
-     "by": "rules",
+     "c": "news",
+     "w": "US and Canadian regulators moved to block Cintas' $5.5 billion purchase of UniFirst after the close on Dec 2: Canada's Competition Bureau and the FTC with several states challenged the deal. Cintas said it would fight; UniFirst issued a statement before the open.",
+     "src": "CNW Group, \"Competition Bureau seeks to block Cintas' proposed acquisition of UniFirst\" (Dec 2, 16:31 ET); MT Newswires, \"Cintas' $5.5 Billion UniFirst Deal Challenged by FTC, States\"",
+     "l": "https://finance.yahoo.com/news/competition-bureau-seeks-block-cintas-213100230.html",
+     "by": "desk",
      "d": null
     },
     {
@@ -2297,10 +2306,10 @@
      "s": "Technology",
      "b": "down 5-10%",
      "c": "earnings",
-     "w": "Reported results on 2026-12-02 (earnings calendar).",
-     "src": "earnings calendar",
-     "l": null,
-     "by": "rules",
+     "w": "Descartes reported its fiscal third quarter after the close on Dec 2 (its call was covered that evening) and fell the next day. The stock had risen 2.54% on Dec 2, before the report.",
+     "src": "Earnings calendar 2026-12-02; MarketBeat, \"The Descartes Systems Group Q3 Earnings Call Highlights\" (Dec 2, 21:12 ET)",
+     "l": "https://finance.yahoo.com/markets/stocks/articles/descartes-systems-group-q3-earnings-021258020.html",
+     "by": "desk",
      "d": null
     },
     {
@@ -2310,10 +2319,10 @@
      "s": "Technology",
      "b": "down 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. No company headline found.",
+     "w": "No company filing, report, rating change or news found for the session, and its peers do not explain the move.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2323,10 +2332,10 @@
      "s": "Technology",
      "b": "down 5-10%",
      "c": "none",
-     "w": "No filing, report date or analyst rating change found for this session. 3 headlines on file, not read.",
+     "w": "No cause found inside the session. ServiceTitan reported results at 16:05 ET, after the close; that belongs to the next session.",
      "src": "",
      "l": null,
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2335,11 +2344,11 @@
      "m": -12.66,
      "s": "Financials",
      "b": "down 10-20%",
-     "c": "filing",
-     "w": "6-K filed after the previous close, 2026-12-02 16:32 ET.",
-     "src": "SEC 6-K",
-     "l": "https://www.sec.gov/Archives/edgar/data/1872195/000143774926038673/blsh20261030_6k.htm",
-     "by": "rules",
+     "c": "none",
+     "w": "No cause found. A 6-K filed after the close on Dec 2 (16:32 ET) carried accounts for a business it is buying, not its own results; no source ties the fall to it. Financial peers fell less (median -1.99%).",
+     "src": "",
+     "l": null,
+     "by": "desk",
      "d": null
     },
     {
@@ -2348,11 +2357,11 @@
      "m": -15.92,
      "s": "Healthcare",
      "b": "down 10-20%",
-     "c": "analyst",
-     "w": "Baird downgraded (Outperform to Neutral, target 105 to 78), 2026-12-03 12:11 ET.",
-     "src": "Yahoo analyst ratings",
-     "l": null,
-     "by": "rules",
+     "c": "news",
+     "w": "Medicare's draft coverage of glucose monitors for type 2 diabetes was narrower than expected (Barron's, during the session); Abbott fell too. Baird cut DexCom to Neutral from Outperform at 10:14 ET, target $105 to $78.",
+     "src": "Barron's, \"DexCom's Proposed Medicare Expansion Looks Like a Win—Until You Read the Fine Print\" (12:02 ET); MT Newswires, \"Baird Downgrades DexCom to Neutral From Outperform\" (10:14 ET)",
+     "l": "https://finance.yahoo.com/m/fab7e44c-0d56-36ad-966d-ed38c6959624/dexcom%E2%80%99s-proposed-medicare.html",
+     "by": "desk",
      "d": null
     },
     {
@@ -2362,10 +2371,10 @@
      "s": "Industrials",
      "b": "down 20%+",
      "c": "earnings",
-     "w": "Results filed after the previous close (8-K, 2026-12-02 16:15 ET).",
-     "src": "SEC 8-K",
+     "w": "Blue Bird reported record fourth-quarter results after the close on Dec 2 (8-K at 16:15 ET) but called 2027 an \"investment year\"; it fell 24.22% the next day. Four analysts cut their targets.",
+     "src": "SEC 8-K (item 2.02), 2026-12-02 16:15 ET; Investing.com, \"Blue Bird stock sinks amid 2027 investment year outlook\"",
      "l": "https://www.sec.gov/Archives/edgar/data/1589526/000158952626000068/blbd-20261202.htm",
-     "by": "rules",
+     "by": "desk",
      "d": null
     },
     {
@@ -2375,10 +2384,10 @@
      "s": "Consumer Disc.",
      "b": "down 20%+",
      "c": "earnings",
-     "w": "Results filed before the open (8-K, 2026-12-03 07:31 ET).",
-     "src": "SEC 8-K",
+     "w": "Victoria's Secret reported third-quarter results before the open on Dec 3 (8-K at 07:31 ET): sales rose and the sales guidance was raised, but headlines say its profit forecast fell short of estimates. It also wound down its Adore Me brand.",
+     "src": "SEC 8-K (item 2.02), 2026-12-03 07:31 ET; MT Newswires, \"Victoria's Secret Shares Slump as Profit Forecasts Miss Market Estimates\"",
      "l": "https://www.sec.gov/Archives/edgar/data/1856437/000185643726000029/vsco-20261202.htm",
-     "by": "rules",
+     "by": "desk",
      "d": null
     }
    ],
