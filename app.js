@@ -406,6 +406,7 @@ const TIPS = {
   qarp: { t: "QARP", d: "Quality At a Reasonable Price — a 0–100 score blending business quality (60%) with value/DCF (40%). Higher is better; 72+ is a Strong Buy. See the Framework tab for the full method." },
   dcf: { t: "DCF score (1–5)", d: "How cheap the stock is vs. an estimate of its fair value. 5 = deep value (>30% upside), 3 = fairly priced, 1 = expensive." },
   sector_pe: { t: "Sector P/E — trailing → forward", d: "The middle (median) price ÷ earnings of the Shariah-compliant stocks on this site in the same sector, on the last 12 months and on next year's estimate. Compare it with the stock's own P/E beside it: a lower number than its sector means the stock is priced below its peers on earnings. Loss-making companies have no P/E and are left out, and so are sectors with fewer than five companies. It covers only the stocks listed here, not the whole market. Not part of the QARP score." },
+  peg: { t: "PEG — P/E against earnings growth", d: "The forward P/E divided by the percentage growth in earnings per share that analysts expect for the next fiscal year. Example: a forward P/E of 20 with earnings expected to grow 20% gives 1.0. Below 1 means the price is low against that growth; above 2 means it is high against it. It rests on one year of analyst estimates, so it moves when the estimates move. No figure is shown when earnings are expected to fall, when either year is a loss, when the growth is above 200% (the starting year is too small to compare against) or too small to divide by, or when there are no estimates. Estimates from Yahoo Finance; the ratio is worked out on this site." },
   pe: { t: "P/E — trailing → forward", d: "Price ÷ earnings on the last 12 months (trailing) vs. the next 12 months' estimate (forward). Shown side by side so the trailing-vs-forward gap is visible at a glance. A big drop (e.g. 23 → 7) means earnings are expected to surge — trailing understates how cheap it is; a rise means earnings are expected to fall. ↻ marks a CYCLICAL: for those, the DCF is anchored on forward / through-cycle earnings, not the distorted trailing number. N/A = no positive earnings on that basis (a loss). Not part of the QARP score — a read-through for auditing the valuation." },
   mech: { t: "Quality (out of 105)", d: "The quality half of QARP — the sum of five dimensions: Valuation, Growth, Moat & Returns, Balance Sheet, and Capital Allocation." },
   verdict: { t: "Verdict", d: "The QARP score turned into a call: ≥85 Strongest, ≥72 Strong Buy, ≥66 Buy, ≥60 Hold-Qual, 35–59 Avoid, <35 Strong Avoid." },
@@ -1082,6 +1083,23 @@ function sectorPECell(x) {
 }
 function sectorPESort(x) { const m = sectorPEOf(x); return m ? (m.f != null ? m.f : (m.t != null ? m.t : 1e6)) : 1e6; }
 const PE_SORT = (x) => (x.forward_pe != null ? x.forward_pe : (x.trailing_pe != null ? x.trailing_pe : 1e6));
+/* PEG (2026-12-06, owner: "can i have the peg ratio as well show up on the table"): forward P/E ÷ the % growth in
+   earnings per share expected for the next fiscal year. The build works it out (row.peg, row.eps_growth); Yahoo's own
+   PEG figure is not used because its basis is not published. No colour: the number is read against 1, not as good/bad. */
+function pegWhy(x) {
+  const g = x.eps_growth;
+  if (g == null) return "No PEG: no analyst estimates for both years, or a loss in one of them";
+  if (g <= 0) return `No PEG: earnings per share are expected to ${g < 0 ? "fall " + fmtNum(-g, 1) + "%" : "stay flat"} next fiscal year`;
+  if (g > 200) return `No PEG: expected growth of ${fmtNum(g, 0)}% starts from a year too small to compare against`;
+  if (x.forward_pe != null) return `No PEG: expected growth of ${fmtNum(g, 1)}% is too small to divide by`;
+  return "No PEG: no forward P/E";
+}
+function pegCell(x) {
+  if (x.peg == null) return `<span class="muted" title="${esc(pegWhy(x))}">N/A</span>`;
+  const tip = `Forward P/E ${x.forward_pe != null ? fmtNum(x.forward_pe, 1) : "—"} ÷ earnings per share expected to grow ${fmtNum(x.eps_growth, 1)}% next fiscal year`;
+  return `<span class="pe-cell pe-sector" title="${esc(tip)}">${fmtNum(x.peg, 2)}</span>`;
+}
+const PEG_SORT = (x) => (x.peg != null ? x.peg : 1e6);
 
 /* ---------- render: Universe table ---------- */
 // Extended-hours quotes (2026-08-11, redesigned 2026-08-12 after user feedback "I don't
@@ -1165,6 +1183,7 @@ const U_COLS = [
   { key: "pe", label: "P/E t→f", align: "left", fmt: (x) => peCell(x),
     sortVal: PE_SORT },
   { key: "sector_pe", label: "Sector P/E", align: "left", fmt: (x) => sectorPECell(x), sortVal: (x) => sectorPESort(x) },
+  { key: "peg", label: "PEG", fmt: (x) => pegCell(x), sortVal: PEG_SORT, naLast: (x) => x.peg == null },
   { key: "mech", label: "Q /105", fmt: (x) => x.mech },
   { key: "verdict", label: "Verdict", align: "left", fmt: (x) => verdictBadge(x.verdict) + reviewTag(x), sortVal: (x) => VERDICT_ORDER.indexOf(x.verdict) },
   { key: "gate", label: "Gate", fmt: (x) => momGate(x),
@@ -1263,6 +1282,7 @@ function renderUniverseTable() {
   const val = col.sortVal || ((x) => x[uSort.key]);
   rows.sort((a, b) => {
     const va = val(a), vb = val(b);
+    if (col.naLast && col.naLast(a) !== col.naLast(b)) return col.naLast(a) ? 1 : -1;   // no figure sorts last both ways
     if (typeof va === "string") return uSort.dir * va.localeCompare(vb);
     return uSort.dir * (va - vb);
   });
@@ -1295,7 +1315,7 @@ function renderUniverseTable() {
       const k = th.dataset.key;
       // numeric columns default to descending on first click; rank/text ascending
       if (uSort.key === k) uSort.dir *= -1;
-      else uSort = { key: k, dir: ["rank", "ticker", "sector"].includes(k) ? 1 : -1 };
+      else uSort = { key: k, dir: ["rank", "ticker", "sector", "peg"].includes(k) ? 1 : -1 };
       renderUniverseTable();
     }));
   document.querySelectorAll("#u-table tbody tr").forEach((tr) =>
@@ -1324,6 +1344,7 @@ const P_COLS = [
   { key: "qarp", label: "QARP", fmt: (x) => `<span class="qarp-cell">${fmtNum(x.qarp, 1)}</span>` },
   { key: "pe", label: "P/E t→f", align: "left", fmt: (x) => peCell(x), sortVal: PE_SORT },
   { key: "sector_pe", label: "Sector P/E", align: "left", fmt: (x) => sectorPECell(x), sortVal: (x) => sectorPESort(x) },
+  { key: "peg", label: "PEG", fmt: (x) => pegCell(x), sortVal: PEG_SORT, naLast: (x) => x.peg == null },
   { key: "verdict", label: "Verdict", align: "left", fmt: (x) => verdictBadge(x.verdict) + reviewTag(x), sortVal: (x) => VERDICT_ORDER.indexOf(x.verdict) },
   // Gate + X Pulse joined the holdings table 2026-09-08 (user ask) — same renderers and
   // sort logic as the universe table; portfolio rows already carry mom/catalyst/pulse.
@@ -1673,6 +1694,7 @@ function renderPortfolioTable() {
   const val = col.sortVal || ((x) => x[pSort.key]);
   const rows = [...DATA.portfolio].sort((a, b) => {
     const va = val(a), vb = val(b);
+    if (col.naLast && col.naLast(a) !== col.naLast(b)) return col.naLast(a) ? 1 : -1;   // no figure sorts last both ways
     if (typeof va === "string") return pSort.dir * va.localeCompare(vb);
     return pSort.dir * (va - vb);
   });
@@ -1690,7 +1712,7 @@ function renderPortfolioTable() {
       if (e.target.closest(".info-btn")) return; // tapping the ⓘ shouldn't sort
       const k = th.dataset.key;
       if (pSort.key === k) pSort.dir *= -1;
-      else pSort = { key: k, dir: k === "ticker" ? 1 : -1 };
+      else pSort = { key: k, dir: (k === "ticker" || k === "peg") ? 1 : -1 };
       renderPortfolioTable();
     }));
   document.querySelectorAll("#p-table tbody tr").forEach((tr) =>
@@ -1720,6 +1742,7 @@ function openDrawer(ticker) {
     const tag = d.cyclical ? ` <span class="pe-cyc" title="Cyclical — DCF anchored on forward earnings, not trailing">↻ cyclical</span>` : "";
     kv.push(["P/E (trailing → forward)", `${t} → ${f}${tag}`]);
   }
+  if (has(d.peg)) kv.push(["PEG (forward P/E ÷ expected earnings growth)", `${fmtNum(d.peg, 2)} <span class="muted">· earnings per share expected to grow ${fmtNum(d.eps_growth, 1)}% next fiscal year</span>`]);
   if (has(d.mktcap_b)) kv.push(["Market cap", "$" + fmtNum(d.mktcap_b, 1) + "B"]);
   if (has(d.shariah_grade)) {
     // "as of" = the newer of the quarterly screen and the hand verdict; flag if >120d old
