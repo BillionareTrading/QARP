@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-07 22:45Z",
+ "made_at": "2026-12-08 22:43Z",
  "labels": [
   [
    "earnings",
@@ -46,6 +46,678 @@
   "down 20%+"
  ],
  "days": [
+  {
+   "date": "2026-12-08",
+   "prev": "2026-12-07",
+   "made_at": "2026-12-08 22:41Z",
+   "bench": {
+    "S&P 500": 0.48,
+    "Nasdaq Composite": 0.84,
+    "Russell 2000 (small companies)": -0.32,
+    "S&P 500 equal weight": 0.0
+   },
+   "all": {
+    "n": 681,
+    "median": 0.04,
+    "up": 344,
+    "down": 334,
+    "up5": 27,
+    "down5": 8
+   },
+   "same_way": 344,
+   "priced": 681,
+   "listed": 686,
+   "counts": {
+    "up 20%+": 0,
+    "up 10-20%": 1,
+    "up 5-10%": 26,
+    "up 0-5%": 317,
+    "unchanged": 3,
+    "down 0-5%": 326,
+    "down 5-10%": 8,
+    "down 10-20%": 0,
+    "down 20%+": 0
+   },
+   "causes": {
+    "earnings": {
+     "up": 1,
+     "down": 3
+    },
+    "filing": {
+     "up": 0,
+     "down": 0
+    },
+    "analyst": {
+     "up": 0,
+     "down": 0
+    },
+    "news": {
+     "up": 5,
+     "down": 1
+    },
+    "rumor": {
+     "up": 0,
+     "down": 0
+    },
+    "sector": {
+     "up": 5,
+     "down": 0
+    },
+    "market": {
+     "up": 0,
+     "down": 0
+    },
+    "none": {
+     "up": 16,
+     "down": 4
+    }
+   },
+   "read": 35,
+   "note": {
+    "why": "A quiet, narrow day. The S&P 500 rose 0.48% and the Nasdaq Composite 0.84%, but the equal-weight S&P 500 fund was flat (0.00%), the Russell 2000 fell 0.32% and the median listed stock rose just 0.04%: 344 listed stocks rose and 334 fell. The Federal Reserve began its two-day meeting, and Yahoo Finance said it was in focus.\n\nThe gains came from software. Security software stocks rebounded after falling sharply on Monday: SailPoint rose 11.12% after its results before the open, and Yahoo Finance and Benzinga tied the rebound in cybersecurity stocks to those results. All 5 listed cybersecurity software stocks rose (median +6.44%), and Fortinet, Datadog and Okta, named by Benzinga, rose 9.60%, 8.15% and 7.06%. Many other software stocks rose 5% or more with no company news.\n\nTechnology led (median +1.46%, 105 of 132 listed stocks up; the sector fund XLK +1.48%). Materials (median -0.94%, 12 up and 31 down) and Consumer Staples (-0.66%) fell most; Albemarle fell 5.58% after it said it will not restart a lithium plant.\n\n27 stocks rose 5% or more and 8 fell. Four of those moves were earnings: SailPoint up; Toll Brothers, AutoZone and Thor Industries down, Thor after a weak outlook for fiscal 2027. The largest move was SailPoint, up 11.12% on its results.",
+    "sources": [
+     "Yahoo Finance, \"Stock market today: Dow, S&P 500, Nasdaq rebound as software stocks climb, with Fed in focus\"",
+     "Yahoo Finance, \"SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire\"",
+     "Benzinga, \"Cyber Stocks Rebound, Charter Soars 13.1%: Stock Market Today\"",
+     "MT Newswires, \"Thor Industries Sets Weak Guidance for Fiscal 2027 Amid Macro Headwinds; Shares Tumble\"",
+     "PR Newswire, \"Albemarle Announces It Will Not Restart Kemerton Lithium Processing Operations\""
+    ]
+   },
+   "sectors": [
+    {
+     "n": 43,
+     "median": -0.94,
+     "up": 12,
+     "down": 31,
+     "up5": 0,
+     "down5": 1,
+     "name": "Materials",
+     "etf": "XLB",
+     "etf_move": -1.14
+    },
+    {
+     "n": 22,
+     "median": -0.66,
+     "up": 9,
+     "down": 13,
+     "up5": 0,
+     "down5": 0,
+     "name": "Consumer Staples",
+     "etf": "XLP",
+     "etf_move": -0.51
+    },
+    {
+     "n": 87,
+     "median": -0.35,
+     "up": 36,
+     "down": 51,
+     "up5": 2,
+     "down5": 3,
+     "name": "Consumer Disc.",
+     "etf": "XLY",
+     "etf_move": -0.12
+    },
+    {
+     "n": 153,
+     "median": -0.31,
+     "up": 58,
+     "down": 94,
+     "up5": 2,
+     "down5": 1,
+     "name": "Industrials",
+     "etf": "XLI",
+     "etf_move": -0.08
+    },
+    {
+     "n": 56,
+     "median": -0.18,
+     "up": 25,
+     "down": 31,
+     "up5": 0,
+     "down5": 0,
+     "name": "Semiconductors",
+     "etf": "SMH",
+     "etf_move": -0.1
+    },
+    {
+     "n": 129,
+     "median": -0.13,
+     "up": 58,
+     "down": 71,
+     "up5": 2,
+     "down5": 1,
+     "name": "Healthcare",
+     "etf": "XLV",
+     "etf_move": -0.13
+    },
+    {
+     "n": 6,
+     "median": 0.45,
+     "up": 3,
+     "down": 2,
+     "up5": 0,
+     "down5": 0,
+     "name": "Communication",
+     "etf": "XLC",
+     "etf_move": 1.69
+    },
+    {
+     "n": 43,
+     "median": 0.54,
+     "up": 30,
+     "down": 13,
+     "up5": 2,
+     "down5": 1,
+     "name": "Energy",
+     "etf": "XLE",
+     "etf_move": 0.27
+    },
+    {
+     "n": 6,
+     "median": 0.6,
+     "up": 5,
+     "down": 1,
+     "up5": 0,
+     "down5": 0,
+     "name": "Financials",
+     "etf": "XLF",
+     "etf_move": 0.21
+    },
+    {
+     "n": 132,
+     "median": 1.46,
+     "up": 105,
+     "down": 26,
+     "up5": 19,
+     "down5": 1,
+     "name": "Technology",
+     "etf": "XLK",
+     "etf_move": 1.48
+    }
+   ],
+   "groups": [
+    {
+     "n": 42,
+     "median": 0.1,
+     "up": 22,
+     "down": 20,
+     "up5": 2,
+     "down5": 0,
+     "name": "Suppliers to AI data centres (outside chips)"
+    }
+   ],
+   "movers": [
+    {
+     "t": "SAIL",
+     "n": "SailPoint, Inc.",
+     "m": 11.12,
+     "s": "Technology",
+     "b": "up 10-20%",
+     "c": "earnings",
+     "w": "Reported fiscal third-quarter results before the open (8-K at 07:10 ET), with revenue at the top of its guidance, and set fourth-quarter and full-year guidance. Investor's Business Daily said the stock jumped on its AI-related recurring revenue.",
+     "src": "8-K item 2.02, 2026-12-08 07:10 ET; PR Newswire, \"SailPoint Announces Fiscal Third Quarter 2027 Results\" (07:00 ET)",
+     "l": "https://www.sec.gov/Archives/edgar/data/2030781/000162828026077803/sail-20261208.htm",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "FTNT",
+     "n": "Fortinet",
+     "m": 9.6,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "news",
+     "w": "Rose in the rebound of security software stocks after SailPoint's results before the open; Benzinga named Fortinet among the stocks swept up in it. No company news was found that moved it; it had fallen the day before with the same group.",
+     "src": "Benzinga, \"Cyber Stocks Rebound, Charter Soars 13.1%: Stock Market Today\"",
+     "l": "https://www.benzinga.com/markets/equities/26/12/63965912/stock-market-today-cybersecurity-rebound-charter-sailpoint-microsoft",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "EXTR",
+     "n": "Extreme Networks",
+     "m": 9.45,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "FSLY",
+     "n": "Fastly, Inc.",
+     "m": 9.31,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "BB",
+     "n": "BlackBerry Limited",
+     "m": 8.59,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "RBRK",
+     "n": "Rubrik, Inc.",
+     "m": 8.44,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "sector",
+     "w": "Rose with its industry: all 5 listed cybersecurity software stocks rose, median +6.44%, a day after they fell sharply. Yahoo Finance and Benzinga tied the rebound in cybersecurity stocks to SailPoint's results before the open.",
+     "src": "Peers: Software-Cybersecurity 5 of 5 up, median +6.44%; Yahoo Finance, \"SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire\" (10:16 ET)",
+     "l": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html",
+     "by": "desk",
+     "d": "earnings"
+    },
+    {
+     "t": "QLYS",
+     "n": "Qualys",
+     "m": 8.22,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "sector",
+     "w": "Rose with its industry: all 5 listed cybersecurity software stocks rose, median +6.44%, a day after they fell sharply. Yahoo Finance and Benzinga tied the rebound in cybersecurity stocks to SailPoint's results before the open.",
+     "src": "Peers: Software-Cybersecurity 5 of 5 up, median +6.44%; Yahoo Finance, \"SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire\" (10:16 ET)",
+     "l": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html",
+     "by": "desk",
+     "d": "earnings"
+    },
+    {
+     "t": "MOD",
+     "n": "Modine Manufacturing Company",
+     "m": 8.2,
+     "s": "Industrials",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test. The press report of Samsung buyout talks dates from Dec 4 and moved the stock on Dec 7.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "TTD",
+     "n": "Trade Desk",
+     "m": 8.17,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "DDOG",
+     "n": "Datadog",
+     "m": 8.15,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "news",
+     "w": "Rose in the rebound of security software stocks after SailPoint's results before the open; Benzinga named Datadog among the stocks swept up in it. No company news was found that moved it; it had fallen the day before with the same group.",
+     "src": "Benzinga, \"Cyber Stocks Rebound, Charter Soars 13.1%: Stock Market Today\"",
+     "l": "https://www.benzinga.com/markets/equities/26/12/63965912/stock-market-today-cybersecurity-rebound-charter-sailpoint-microsoft",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "GTLB",
+     "n": "GitLab Inc.",
+     "m": 7.32,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "OKTA",
+     "n": "Okta",
+     "m": 7.06,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "news",
+     "w": "Rose in the rebound of security software stocks after SailPoint's results before the open; Benzinga named Okta among the stocks swept up in it. No company news was found that moved it; it had fallen the day before with the same group.",
+     "src": "Benzinga, \"Cyber Stocks Rebound, Charter Soars 13.1%: Stock Market Today\"",
+     "l": "https://www.benzinga.com/markets/equities/26/12/63965912/stock-market-today-cybersecurity-rebound-charter-sailpoint-microsoft",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "WFRD",
+     "n": "Weatherford International",
+     "m": 6.98,
+     "s": "Energy",
+     "b": "up 5-10%",
+     "c": "news",
+     "w": "Rose after it announced, before the open (08:15 ET), an all-cash deal to buy InflowControl, a Norwegian maker of production technology for oil wells.",
+     "src": "GlobeNewswire, \"Weatherford to Acquire InflowControl, Adding Highly Differentiated, Capital-Light Production Enhancement Technology\" (08:15 ET); 8-K 08:19 ET",
+     "l": "https://www.sec.gov/Archives/edgar/data/1603923/000160392326000153/wft-20261208.htm",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "ESTC",
+     "n": "Elastic N.V.",
+     "m": 6.58,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "NTSK",
+     "n": "Netskope, Inc.",
+     "m": 6.44,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "sector",
+     "w": "Rose with its industry: all 5 listed cybersecurity software stocks rose, median +6.44%, a day after they fell sharply. Yahoo Finance and Benzinga tied the rebound in cybersecurity stocks to SailPoint's results before the open.",
+     "src": "Peers: Software-Cybersecurity 5 of 5 up, median +6.44%; Yahoo Finance, \"SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire\" (10:16 ET)",
+     "l": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html",
+     "by": "desk",
+     "d": "earnings"
+    },
+    {
+     "t": "RGEN",
+     "n": "Repligen",
+     "m": 6.41,
+     "s": "Healthcare",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "UTI",
+     "n": "Universal Technical Institute",
+     "m": 6.31,
+     "s": "Consumer Disc.",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "TENB",
+     "n": "Tenable Holdings, Inc.",
+     "m": 6.16,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "sector",
+     "w": "Rose with its industry: all 5 listed cybersecurity software stocks rose, median +6.44%, a day after they fell sharply. Yahoo Finance and Benzinga tied the rebound in cybersecurity stocks to SailPoint's results before the open.",
+     "src": "Peers: Software-Cybersecurity 5 of 5 up, median +6.44%; Yahoo Finance, \"SailPoint stock jumps after earnings, lifting cybersecurity stocks as valuations come under fire\" (10:16 ET)",
+     "l": "https://finance.yahoo.com/markets/stocks/article/sailpoint-stock-jumps-after-earnings-lifting-cybersecurity-stocks-as-valuations-come-under-fire-151631318.html",
+     "by": "desk",
+     "d": "earnings"
+    },
+    {
+     "t": "AAON",
+     "n": "AAON",
+     "m": 6.11,
+     "s": "Industrials",
+     "b": "up 5-10%",
+     "c": "news",
+     "w": "Rose after it said, after the previous close (16:15 ET), that it had finished its $100 million buyback and approved a new $400 million one; an 8-K confirmed it during the session.",
+     "src": "PR Newswire, \"The Aaon Group Announces Completion of Prior $100 Million Share Repurchase Program and Approval of Additional $400 Million Share Repurchase Program\" (Dec 7, 16:15 ET)",
+     "l": "https://www.sec.gov/Archives/edgar/data/824142/000082414226000094/aaon-20261207.htm",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "RBLX",
+     "n": "Roblox",
+     "m": 6.09,
+     "s": "Consumer Disc.",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test. The Bank of America upgrade and Morgan Stanley's target raise came on Dec 7 and moved that session.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "CDNS",
+     "n": "Cadence Design",
+     "m": 5.81,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "FIVN",
+     "n": "Five9, Inc.",
+     "m": 5.79,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test. A customer case study released at 09:00 ET is not a cause.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "CSCO",
+     "n": "Cisco",
+     "m": 5.76,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test. Headlines that day were market-size releases and partner news, none tied to the move.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "SNOW",
+     "n": "Snowflake",
+     "m": 5.57,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "VIAV",
+     "n": "Viavi Solutions",
+     "m": 5.53,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test. A 6G research tie-up with Hanyang University, released at 06:30 ET, is not tied to the move by any source.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "TDW",
+     "n": "Tidewater",
+     "m": 5.44,
+     "s": "Energy",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "BLLN",
+     "n": "BillionToOne, Inc.",
+     "m": 5.2,
+     "s": "Healthcare",
+     "b": "up 5-10%",
+     "c": "sector",
+     "w": "No company news found. It rose with its industry: 9 of 11 listed diagnostics stocks rose, median +3.35%.",
+     "src": "Peers: Healthcare-Diagnostics 9 of 11 up, median +3.35%",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "OTIS",
+     "n": "Otis Worldwide",
+     "m": -5.41,
+     "s": "Industrials",
+     "b": "down 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "TOL",
+     "n": "Toll Brothers",
+     "m": -5.48,
+     "s": "Consumer Disc.",
+     "b": "down 5-10%",
+     "c": "earnings",
+     "w": "Fell after fourth-quarter results after the previous close (8-K at 16:39 ET): earnings fell and missed forecasts though revenue rose, and it guided to fewer home deliveries next year. The Wall Street Journal reported it said rising rates weighed further on housing demand.",
+     "src": "8-K item 2.02, 2026-12-07 16:39 ET; MT Newswires, \"Toll Brothers Fiscal Q4 Earnings Fall, Revenue Rises\" (Dec 7, 16:35 ET)",
+     "l": "https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/tol-20261207.htm",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "ALB",
+     "n": "Albemarle",
+     "m": -5.58,
+     "s": "Materials",
+     "b": "down 5-10%",
+     "c": "news",
+     "w": "Fell after it said, after the previous close (17:15 ET), that it will not restart its Kemerton lithium processing plant in Australia, with a restructuring charge and a write-down, filed in an 8-K.",
+     "src": "PR Newswire, \"Albemarle Announces It Will Not Restart Kemerton Lithium Processing Operations\" (Dec 7, 17:15 ET); 8-K 17:15 ET",
+     "l": "https://www.sec.gov/Archives/edgar/data/915913/000091591326000136/alb-20261204.htm",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "YOU",
+     "n": "Clear Secure",
+     "m": -5.65,
+     "s": "Technology",
+     "b": "down 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "SEDG",
+     "n": "SolarEdge",
+     "m": -5.71,
+     "s": "Energy",
+     "b": "down 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "LEGN",
+     "n": "Legend Biotech Corporation",
+     "m": -6.27,
+     "s": "Healthcare",
+     "b": "down 5-10%",
+     "c": "none",
+     "w": "No filing, report, rating change or company news was found for the session, and its peers do not pass the sector test.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "AZO",
+     "n": "AutoZone",
+     "m": -6.74,
+     "s": "Consumer Disc.",
+     "b": "down 5-10%",
+     "c": "earnings",
+     "w": "Reported first-quarter results before the open (8-K at 06:55 ET): earnings of $37.51 a share and same-store sales up 3.7%, ahead of forecasts. The stock rose before the open and early in the session, then fell; no source found said why it turned.",
+     "src": "8-K item 2.02, 2026-12-08 06:55 ET; GlobeNewswire, \"AutoZone 1st Quarter Total Company Same Store Sales Increase 3.7%...\" (06:55 ET)",
+     "l": "https://www.sec.gov/Archives/edgar/data/866787/000117184326007951/f8k_120726.htm",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "THO",
+     "n": "Thor Industries",
+     "m": -7.17,
+     "s": "Consumer Disc.",
+     "b": "down 5-10%",
+     "c": "earnings",
+     "w": "Fell after first-quarter results before the open (8-K at 06:32 ET): sales and earnings fell, and its first outlook for fiscal 2027 disappointed; Investing.com and MT Newswires named the results and the outlook as the reason for the fall.",
+     "src": "8-K items 2.02/7.01, 2026-12-08 06:32 ET; Investing.com, \"THOR Industries sinks 11% as earnings miss estimates, guidance disappoints\" (09:52 ET)",
+     "l": "https://www.sec.gov/Archives/edgar/data/730263/000073026326000038/tho-20261208.htm",
+     "by": "desk",
+     "d": null
+    }
+   ],
+   "drivers": {
+    "earnings": 4
+   },
+   "check": "Check against this site's own stored closing prices, stock by stock: 681 of 681 moves agree to 0.05 of a point.",
+   "no_price": [
+    "TECH",
+    "VAL",
+    "DV",
+    "INDV"
+   ],
+   "left_out": [
+    "2222.SR"
+   ],
+   "gaps": []
+  },
   {
    "date": "2026-12-07",
    "prev": "2026-12-04",
