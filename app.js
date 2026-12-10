@@ -5228,13 +5228,18 @@ const REFRESH_INTERVAL_MS = 7 * 60000;   // mid-session full pull (payload iv co
 const PROBE_INTERVAL_MS = 60000;
 let probeTimer = null, lastPayloadLm = NaN, _probeWired = false;
 function notePayloadLm(r) { const lm = Date.parse((r && r.headers && r.headers.get("last-modified")) || ""); if (isFinite(lm)) lastPayloadLm = lm; }
+// 2026-12-10 (owner, on a Thursday: the Day column read "as of Tue 8 Dec"): the probe and the pull both stopped
+// outside US market hours, so a tab opened before Wednesday's session and looked at again after its close kept
+// Tuesday's prices until the next opening bell, however many builds had been published since. Both now run at
+// every hour. dataBehind() = the prices on this tab are older than the last finished session.
+function dataBehind() { try { return dataSession() < lastSessionDate(); } catch (e) { return false; } }
 async function probeFresh() {
-  if (!marketOpenNow() || !sessionStorage.getItem("jc_pw")) return;
+  if (!sessionStorage.getItem("jc_pw")) return;
   try {
     const r = await fetch("payload.enc", { method: "HEAD", cache: "no-store" });
     const lm = Date.parse((r && r.headers && r.headers.get("last-modified")) || "");
-    if (isFinite(lm) && isFinite(lastPayloadLm) && lm > lastPayloadLm + 2000) await softRefresh();
-    else if (isFinite(lm) && !isFinite(lastPayloadLm)) lastPayloadLm = lm;
+    if (isFinite(lm) && isFinite(lastPayloadLm) && lm > lastPayloadLm + 2000) await softRefresh(true);
+    else if (isFinite(lm) && !isFinite(lastPayloadLm)) await softRefresh(true);   // no baseline yet: pull once, which sets it
   } catch (e) { /* offline or blocked: the 7-minute pull still runs */ }
 }
 function startAutoRefresh() {
@@ -5244,7 +5249,10 @@ function startAutoRefresh() {
   probeTimer = setInterval(probeFresh, PROBE_INTERVAL_MS);
   if (!_probeWired) {
     _probeWired = true;
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { probeFresh(); try { liveTick(); } catch (e) {} } });
+    const back = () => { (dataBehind() ? softRefresh(true) : probeFresh()); try { liveTick(); } catch (e) {} };
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") back(); });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) back(); });   // a phone bringing the page back from memory
+    window.addEventListener("online", back);
   }
 }
 // Re-render every payload-driven view from the current DATA, WITHOUT re-binding tab/guide handlers
@@ -5263,10 +5271,12 @@ function rerenderFromData() {
   enterDaily();   // re-renders the front page (sidebars + the as-of label) and resets its own timer
   try { syncControlTab(); } catch (e) { console.error("control center", e); }   // owner-only (2026-11-02)
 }
-// While the market is open, re-pull payload.enc; if the cloud has published a newer build (new IV),
-// swap it in and re-render so an already-open tab updates within minutes — no manual reload needed.
-async function softRefresh() {
-  if (!marketOpenNow()) return;
+// Re-pull payload.enc; if the cloud has published a newer build (new IV), swap it in and re-render so an
+// already-open tab updates within minutes — no manual reload needed. The 7-minute timer pulls while the market is
+// open; outside those hours the one-minute probe does the watching (a HEAD, no body), and the timer pulls only when
+// the probe cannot work (no Last-Modified) or the prices on this tab are behind the last finished session.
+async function softRefresh(force) {
+  if (force !== true && !marketOpenNow() && isFinite(lastPayloadLm) && !dataBehind()) return;
   const pw = sessionStorage.getItem("jc_pw");
   if (!pw) return;
   try {
@@ -5406,7 +5416,7 @@ async function boot() {
   // the page (looping "stuck, won't open"). Now the form is wired immediately and unlock() waits.
   let payload = null, payloadErr = null;
   const payloadReady = fetch("payload.enc", { cache: "no-store" })
-    .then((r) => r.json())
+    .then((r) => { notePayloadLm(r); return r.json(); })   // 2026-12-10: the probe's baseline is the copy this tab loaded
     .then((p) => { payload = p; if (p && p.date) document.getElementById("gate-date").textContent = asOfDate(p.date); })
     .catch((e) => { payloadErr = e; });
 
