@@ -5414,16 +5414,27 @@ async function boot() {
   // up the form on it. Previously the submit handler was attached only after this await, so a
   // password typed during the ~2s cold download triggered the form's DEFAULT submit and reloaded
   // the page (looping "stuck, won't open"). Now the form is wired immediately and unlock() waits.
-  let payload = null, payloadErr = null;
-  const payloadReady = fetch("payload.enc", { cache: "no-store" })
+  let payload = null, payloadErr = null, payloadAt = 0;
+  const pullPayload = () => fetch("payload.enc", { cache: "no-store" })
     .then((r) => { notePayloadLm(r); return r.json(); })   // 2026-12-10: the probe's baseline is the copy this tab loaded
-    .then((p) => { payload = p; if (p && p.date) document.getElementById("gate-date").textContent = asOfDate(p.date); })
+    .then((p) => { payload = p; payloadErr = null; payloadAt = Date.now(); if (p && p.date) document.getElementById("gate-date").textContent = asOfDate(p.date); })
     .catch((e) => { payloadErr = e; });
+  let payloadReady = pullPayload();
 
   async function unlock(pw, fromSaved) {
     if (!pw) return;
     btn.disabled = true; btn.textContent = "Unlocking…"; hideErr();
     await payloadReady;                      // wait for the data if it's still downloading
+    // 2026-12-10 (owner: reloaded, typed the password, the Day column still read Tuesday on a Thursday): the password
+    // screen downloads the data when the page opens and unlocked with THAT copy however long the screen had been
+    // sitting there, so a page opened on Wednesday morning and unlocked on Thursday showed Tuesday's close. A copy
+    // older than two minutes, or one that failed to download, is fetched again before it is unlocked; if that fetch
+    // fails, the copy already held is used.
+    if (payloadErr || !payload || Date.now() - payloadAt > 120000) {
+      const held = payload;
+      payloadReady = pullPayload(); await payloadReady;
+      if (payloadErr && held) { payload = held; payloadErr = null; }
+    }
     if (payloadErr || !payload) {
       showErr("Couldn't load data — check your connection and try again.");
       btn.disabled = false; btn.textContent = "Unlock"; return;
