@@ -3455,6 +3455,42 @@ function deskUni(tk) { return (DATA.universe || []).find((x) => x.ticker === tk)
 function deskHalal(h) { return h.shariah ? h.shariah === "SHARIAH-COMPLIANT" : !!deskUni(h.ticker); }
 function deskAvg(h) { return h.avg_cost != null ? h.avg_cost : (h.shares ? h.cost / h.shares : null); }
 
+// Owner rule (2026-12-12, "Yes, change it"): a holding is sold only when the BUSINESS has weakened, not because its
+// price ran. Before this, any holding rated AVOID and above its cost read "selling into strength is allowed"; on the
+// desk's record 23 of 24 such AVOID ratings came from price, not from the business (studies/hold_rule_2026-11-29).
+// The test is the one that study fixed in advance: the business has weakened when the quality score or the balance
+// sheet score is more than 2 points below what it was on the day the stock was first rated BUY or better in its
+// current unbroken run of ratings above AVOID (if that run has no BUY, the first rating of the run).
+// `calls` = that ticker's rating calls, oldest first, ending with the current one; q, b = today's two scores.
+const BIZ_SLACK = 2;
+const deskIsAvoid = (v) => v === "AVOID" || v === "STRONG AVOID";
+function deskBizFrom(calls, q, b) {
+  let i = calls.length - 1;
+  while (i >= 0 && deskIsAvoid(calls[i].verdict)) i--;            // step over the AVOID rating(s) at the end
+  let base = null, first = null;
+  for (; i >= 0 && !deskIsAvoid(calls[i].verdict); i--) {        // back through the run of better ratings
+    const a = calls[i].at_call || {};
+    if (typeof a.qual !== "number" || typeof a.bs !== "number") continue;
+    first = calls[i];
+    if (DESK_BUY.has(calls[i].verdict)) base = calls[i];
+  }
+  base = base || first;
+  if (!base || typeof q !== "number" || typeof b !== "number") return { known: false, fell: false };
+  const q0 = base.at_call.qual, b0 = base.at_call.bs;
+  const fell = q < q0 - BIZ_SLACK || b < b0 - BIZ_SLACK;
+  const since = `since it was rated ${base.verdict} on ${deskDate(base.start_date)}`;
+  const parts = [];
+  if (q < q0 - BIZ_SLACK) parts.push(`quality score ${q0} to ${q}`);
+  if (b < b0 - BIZ_SLACK) parts.push(`balance sheet score ${b0} to ${b}`);
+  return { known: true, fell, q0, b0, q, b, since, why: `${parts.join(", ")} ${since}` };
+}
+function deskBusiness(tk) {
+  const u = deskUni(tk) || {};
+  const calls = ((DATA && DATA.calls) || []).filter((c) => c.ticker === tk && c.start_date)
+    .sort((x, y) => (x.start_date < y.start_date ? -1 : x.start_date > y.start_date ? 1 : 0));
+  return deskBizFrom(calls, u.qual, u.bs);
+}
+
 // The rule line for one holding + the gate it hits. Order = what needs attention first.
 function deskLine(h) {
   const u = deskUni(h.ticker) || {};
@@ -3484,9 +3520,15 @@ function deskLine(h) {
     if (fw != null && fw >= 1) return { rank: 5, cls: "hold", gate: "full", text: `At full weight (${fwTxt}): hold` };
     return { rank: 2, cls: "add", gate: null, text: `Add window open: ${fwTxt}, ${v}, no report within 5 sessions` };
   }
-  if (v === "AVOID" || v === "STRONG AVOID") return inProfit
-    ? { rank: 3, cls: "trim", gate: "avoid", text: `In profit on an ${v}: selling into strength is allowed` }
-    : { rank: 6, cls: "hold", gate: "avoid", text: `Below cost on an ${v}: hold (no loss trims)` };
+  if (deskIsAvoid(v)) {
+    const z = deskBusiness(h.ticker);
+    if (z.fell) return inProfit
+      ? { rank: 3, cls: "trim", gate: "avoid", text: `${v} and the business has weakened (${z.why}): selling is allowed` }
+      : { rank: 6, cls: "hold", gate: "avoid", text: `${v} and the business has weakened (${z.why}), but below your cost: hold (no sale at a loss)` };
+    return { rank: 6, cls: "hold", gate: "avoid", text: z.known
+      ? `${v} on price, not on the business (quality and balance sheet scores have held ${z.since}): hold, no adds`
+      : `${v}: hold, no adds (no earlier rating on record to compare the business against)` };
+  }
   return { rank: 7, cls: "hold", gate: "rating", text: `${v || "Unrated"}: hold, no adds (adds need BUY or better)` };
 }
 
@@ -3960,18 +4002,18 @@ function holdingCall(tk) {
            sev === "elevated" ? " News flag caps it at Hold." :
            " Knife gate (below 20DMA) caps it at Hold."; }
   } else if (qpts <= -2) {
-    // AVOID-class holding: long-term exit stands, but timing is catalysts + strength
-    if (hooks.length && !inProfit && !full && sev !== "elevated" && !eventRisk) {
-      call = "ADD"; dca = true; extra = " DCA into weakness — catalysts and the Street argue the fall is sentiment, not thesis.";
+    // AVOID-class holding. Owner rule 2026-12-12: sold only when the business has weakened (deskBusiness), never
+    // because the price ran; an AVOID never gets an add. Before this the exit stood on the rating alone.
+    const z = deskBusiness(tk);
+    if (!z.fell) {
+      extra = z.known ? ` The rating fell on price, not on the business: quality and balance sheet scores have held ${z.since}. Held, no adds.`
+                      : " Held, no adds.";
     } else if (inProfit && (gate === "GO" || gate === "TURN") && (!hooks.length || sev === "elevated")) {
-      call = "TRIM"; extra = " Exit into strength — in profit, uptrend, no pending catalyst holding the exit open.";
-    } else if (inProfit && hooks.length) {
-      extra = " In profit but catalysts pending — let them play before exiting into strength.";
-    } else if (hooks.length) {
-      extra = full ? " Catalysts pending; DCA blocked at full weight — hold for strength." :
-                     " Catalysts pending — patience over a sell-at-a-loss.";
+      call = "TRIM"; extra = ` The business has weakened (${z.why}): exit into strength, in profit and in an uptrend.`;
+    } else if (inProfit) {
+      extra = ` The business has weakened (${z.why}). In profit${hooks.length ? ", catalysts pending" : ""}: the exit waits for strength.`;
     } else {
-      extra = ` Below cost with no catalyst — exit discipline: sell strength, not weakness (watch ${avgCost != null ? fmtUSD(avgCost, 2) : "avg cost"}).`;
+      extra = ` The business has weakened (${z.why}), but the position is below your cost: no sale at a loss (watch ${avgCost != null ? fmtUSD(avgCost, 2) : "avg cost"}).`;
     }
   }
   // HOLD-QUAL (qpts 0): always HOLD — flags and catalysts annotate, never flip the badge alone

@@ -2071,7 +2071,8 @@ table.cc-table td.cc-why { white-space: normal; min-width: 280px; max-width: 680
 .pd-tk span { display: block; color: var(--ink-3); font-size: 11px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pd-table tbody tr:first-child td:first-child, .pd-table thead th:first-child { position: sticky; left: 0; background: var(--surface); }
 .pd-table td.pd-tk { position: sticky; left: 0; background: var(--surface); }
-.pd-line { min-width: 240px; color: var(--ink-2); }
+/* 2026-12-12: the line that says what to do wraps inside its column; on one line it pushed itself off the right edge */
+.pd-line { min-width: 300px; max-width: 440px; white-space: normal; line-height: 1.35; color: var(--ink-2); }
 .pd-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--ink-3); vertical-align: 1px; }
 .pd-dot.add { background: var(--pos); } .pd-dot.trim { background: var(--brass); } .pd-dot.hold { background: var(--ink-3); }
 .pd-r.add .pd-line { color: var(--pos); font-weight: 600; }
