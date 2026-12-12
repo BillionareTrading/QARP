@@ -3460,7 +3460,8 @@ function deskAvg(h) { return h.avg_cost != null ? h.avg_cost : (h.shares ? h.cos
 // desk's record 23 of 24 such AVOID ratings came from price, not from the business (studies/hold_rule_2026-11-29).
 // The test is the one that study fixed in advance: the business has weakened when the quality score or the balance
 // sheet score is more than 2 points below what it was on the day the stock was first rated BUY or better in its
-// current unbroken run of ratings above AVOID (if that run has no BUY, the first rating of the run).
+// current unbroken run of ratings above AVOID (if that run has no BUY, the first rating of the run). The quality
+// score is the one the site labels "Moat & Returns" (qual); the text uses the site's own label.
 // `calls` = that ticker's rating calls, oldest first, ending with the current one; q, b = today's two scores.
 const BIZ_SLACK = 2;
 const deskIsAvoid = (v) => v === "AVOID" || v === "STRONG AVOID";
@@ -3480,8 +3481,8 @@ function deskBizFrom(calls, q, b) {
   const fell = q < q0 - BIZ_SLACK || b < b0 - BIZ_SLACK;
   const since = `since it was rated ${base.verdict} on ${deskDate(base.start_date)}`;
   const parts = [];
-  if (q < q0 - BIZ_SLACK) parts.push(`quality score ${q0} to ${q}`);
-  if (b < b0 - BIZ_SLACK) parts.push(`balance sheet score ${b0} to ${b}`);
+  if (q < q0 - BIZ_SLACK) parts.push(`Moat & Returns score ${q0} to ${q}`);
+  if (b < b0 - BIZ_SLACK) parts.push(`Balance Sheet score ${b0} to ${b}`);
   return { known: true, fell, q0, b0, q, b, since, why: `${parts.join(", ")} ${since}` };
 }
 function deskBusiness(tk) {
@@ -3526,7 +3527,7 @@ function deskLine(h) {
       ? { rank: 3, cls: "trim", gate: "avoid", text: `${v} and the business has weakened (${z.why}): selling is allowed` }
       : { rank: 6, cls: "hold", gate: "avoid", text: `${v} and the business has weakened (${z.why}), but below your cost: hold (no sale at a loss)` };
     return { rank: 6, cls: "hold", gate: "avoid", text: z.known
-      ? `${v} on price, not on the business (quality and balance sheet scores have held ${z.since}): hold, no adds`
+      ? `${v} on price, not on the business (Moat & Returns and Balance Sheet scores have held ${z.since}): hold, no adds`
       : `${v}: hold, no adds (no earlier rating on record to compare the business against)` };
   }
   return { rank: 7, cls: "hold", gate: "rating", text: `${v || "Unrated"}: hold, no adds (adds need BUY or better)` };
@@ -4006,7 +4007,7 @@ function holdingCall(tk) {
     // because the price ran; an AVOID never gets an add. Before this the exit stood on the rating alone.
     const z = deskBusiness(tk);
     if (!z.fell) {
-      extra = z.known ? ` The rating fell on price, not on the business: quality and balance sheet scores have held ${z.since}. Held, no adds.`
+      extra = z.known ? ` The rating fell on price, not on the business: Moat & Returns and Balance Sheet scores have held ${z.since}. Held, no adds.`
                       : " Held, no adds.";
     } else if (inProfit && (gate === "GO" || gate === "TURN") && (!hooks.length || sev === "elevated")) {
       call = "TRIM"; extra = ` The business has weakened (${z.why}): exit into strength, in profit and in an uptrend.`;
