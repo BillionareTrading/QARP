@@ -1799,7 +1799,7 @@ function openDrawer(ticker) {
     ${d.sec_fin ? `<h4>Latest filed quarter <span class="muted" style="font-weight:400">(SEC · as-reported)</span></h4>
       <div class="drawer-fin">
         ${d.sec_fin.revenue ? `<span class="fin-stat">Revenue <b>${esc(d.sec_fin.revenue.fmt)}</b> ${d.sec_fin.revenue.yoy != null ? `<i class="${d.sec_fin.revenue.yoy >= 0 ? "pos" : "neg"}">${d.sec_fin.revenue.yoy >= 0 ? "+" : ""}${d.sec_fin.revenue.yoy}% YoY</i>` : ""}</span>` : ""}
-        ${d.sec_fin.eps ? `<span class="fin-stat">Dil. EPS <b>${d.sec_fin.eps.val < 0 ? "−$" + Math.abs(d.sec_fin.eps.val) : "$" + d.sec_fin.eps.val}</b> ${d.sec_fin.eps.yoy != null ? `<i class="${d.sec_fin.eps.yoy >= 0 ? "pos" : "neg"}">${d.sec_fin.eps.yoy >= 0 ? "+" : ""}${d.sec_fin.eps.yoy}% YoY</i>` : ""}</span>` : ""}
+        ${d.sec_fin.eps ? `<span class="fin-stat">Dil. EPS <b>${d.sec_fin.eps.val < 0 ? "−$" + Math.abs(d.sec_fin.eps.val).toFixed(2) : "$" + d.sec_fin.eps.val.toFixed(2)}</b> ${d.sec_fin.eps.yoy != null ? `<i class="${d.sec_fin.eps.yoy >= 0 ? "pos" : "neg"}">${d.sec_fin.eps.yoy >= 0 ? "+" : ""}${d.sec_fin.eps.yoy}% YoY</i>` : ""}</span>` : ""}
         ${d.sec_fin.net_income ? `<span class="fin-stat">Net income <b>${esc(d.sec_fin.net_income.fmt)}</b>${d.sec_fin.revenue && d.sec_fin.revenue.val ? ` <i class="${d.sec_fin.net_income.val < 0 ? "neg" : "pos"}">${(d.sec_fin.net_income.val / d.sec_fin.revenue.val * 100).toFixed(1)}% margin</i>` : ""}</span>` : ""}
         <span class="fin-src">${d.sec_fin.url ? `<a href="${esc(safeUrl(d.sec_fin.url))}" target="_blank" rel="noopener noreferrer" onclick="openSecDoc(event, this)">${esc(d.sec_fin.form || "")} filed ${esc(d.sec_fin.filed || "")} · EDGAR</a>` : esc(d.sec_fin.period || "")}</span>
       </div>` : ""}
@@ -4102,11 +4102,11 @@ function renderEarnings() {
       <div class="er-head"><span class="er-tk">${esc(h.ticker)}</span><span class="er-name">${esc(name)}</span><span class="er-period">${esc(f.period)}</span><span class="er-filed">${link}</span></div>
       <div class="er-stats">
         ${f.revenue ? stat("Revenue", esc(f.revenue.fmt), f.revenue.yoy) : ""}
-        ${f.eps ? stat("Diluted EPS", (f.eps.val < 0 ? "−$" + Math.abs(f.eps.val) : "$" + f.eps.val), f.eps.yoy) : ""}
+        ${f.eps ? stat("Diluted EPS", (f.eps.val < 0 ? "−$" + Math.abs(f.eps.val).toFixed(2) : "$" + f.eps.val.toFixed(2)), f.eps.yoy) : ""}
         ${f.net_income ? stat("Net income", esc(f.net_income.fmt), null) : ""}
         ${f.margin != null ? statMargin(f) : ""}
       </div>
-      <div class="er-note">As reported (GAAP) — may differ from the “adjusted” figures quoted in headlines.</div>
+      <div class="er-note">As reported (GAAP) — may differ from the “adjusted” figures quoted in headlines.${f.q4 ? " Fourth quarter: the full year less the first nine months, from the annual report (10-K)." : ""}</div>
     </article>`;
   }).join("");
 }
@@ -5028,11 +5028,11 @@ function renderFilings() {
       <th class="left" data-fk="filed">Filing${arrow("filed")}</th></tr></thead><tbody>
     ${rows.map((r) => { const f = r.sec_fin; return `<tr data-ticker="${r.ticker}">
       <td class="left"><span class="tick">${r.ticker}<span class="name">${esc(r.name || "")}</span></span></td>
-      <td class="left"><span class="muted">${esc((f.period || "").replace("Q ended ", ""))}</span></td>
+      <td class="left"><span class="muted"${f.q4 ? ' title="Fourth quarter: the full year less the first nine months, from the annual report (10-K)"' : ""}>${esc((f.period || "").replace("Q ended ", ""))}</span></td>
       <td><span class="qarp-cell">${fmtNum(r.qarp, 1)}</span></td>
       <td>${f.revenue ? esc(f.revenue.fmt) : '<span class="muted">—</span>'}</td>
       <td>${yoy(f.revenue && f.revenue.yoy)}</td>
-      <td>${f.eps ? (f.eps.val < 0 ? "−$" + Math.abs(f.eps.val) : "$" + f.eps.val) : '<span class="muted">—</span>'}</td>
+      <td>${f.eps ? (f.eps.val < 0 ? "−$" + Math.abs(f.eps.val).toFixed(2) : "$" + f.eps.val.toFixed(2)) : '<span class="muted">—</span>'}</td>
       <td>${yoy(f.eps && f.eps.yoy)}</td>
       <td>${f.net_income ? `<span class="${f.net_income.val < 0 ? "neg" : ""}">${esc(f.net_income.fmt)}</span>` : '<span class="muted">—</span>'}</td>
       <td>${(f.net_income && f.revenue && f.revenue.val) ? `<span class="${f.net_income.val < 0 ? "neg" : "pos"}">${(f.net_income.val / f.revenue.val * 100).toFixed(1)}%</span>` : '<span class="muted">—</span>'}</td>
