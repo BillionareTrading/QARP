@@ -3463,6 +3463,8 @@ function deskAvg(h) { return h.avg_cost != null ? h.avg_cost : (h.shares ? h.cos
 // current unbroken run of ratings above AVOID (if that run has no BUY, the first rating of the run). The quality
 // score is the one the site labels "Moat & Returns" (qual); the text uses the site's own label.
 // `calls` = that ticker's rating calls, oldest first, ending with the current one; q, b = today's two scores.
+// Owner 2026-12-13 ("Sell even at loss"): when the business has weakened the holding is a sale even below his cost.
+// "No sale below cost" now stands only for a holding that is off the Shariah list.
 const BIZ_SLACK = 2;
 const deskIsAvoid = (v) => v === "AVOID" || v === "STRONG AVOID";
 function deskBizFrom(calls, q, b) {
@@ -3523,9 +3525,8 @@ function deskLine(h) {
   }
   if (deskIsAvoid(v)) {
     const z = deskBusiness(h.ticker);
-    if (z.fell) return inProfit
-      ? { rank: 3, cls: "trim", gate: "avoid", text: `${v} and the business has weakened (${z.why}): selling is allowed` }
-      : { rank: 6, cls: "hold", gate: "avoid", text: `${v} and the business has weakened (${z.why}), but below your cost: hold (no sale at a loss)` };
+    if (z.fell) return { rank: 3, cls: "trim", gate: "avoid",
+      text: `${v} and the business has weakened (${z.why}): selling is allowed${inProfit ? "" : ", even below your cost"}` };
     return { rank: 6, cls: "hold", gate: "avoid", text: z.known
       ? `${v} on price, not on the business (Moat & Returns and Balance Sheet scores have held ${z.since}): hold, no adds`
       : `${v}: hold, no adds (no earlier rating on record to compare the business against)` };
@@ -4009,12 +4010,14 @@ function holdingCall(tk) {
     if (!z.fell) {
       extra = z.known ? ` The rating fell on price, not on the business: Moat & Returns and Balance Sheet scores have held ${z.since}. Held, no adds.`
                       : " Held, no adds.";
-    } else if (inProfit && (gate === "GO" || gate === "TURN") && (!hooks.length || sev === "elevated")) {
-      call = "TRIM"; extra = ` The business has weakened (${z.why}): exit into strength, in profit and in an uptrend.`;
-    } else if (inProfit) {
-      extra = ` The business has weakened (${z.why}). In profit${hooks.length ? ", catalysts pending" : ""}: the exit waits for strength.`;
     } else {
-      extra = ` The business has weakened (${z.why}), but the position is below your cost: no sale at a loss (watch ${avgCost != null ? fmtUSD(avgCost, 2) : "avg cost"}).`;
+      // Owner 2026-12-13: a weakened business is a sale even below his cost. The trend only times the exit.
+      const cost = inProfit ? "in profit" : `even below your cost${avgCost != null ? ` of ${fmtUSD(avgCost, 2)}` : ""}`;
+      if ((gate === "GO" || gate === "TURN") && (!hooks.length || sev === "elevated")) {
+        call = "TRIM"; extra = ` The business has weakened (${z.why}): exit into strength, in an uptrend, ${cost}.`;
+      } else {
+        extra = ` The business has weakened (${z.why}): selling is allowed, ${cost}. ${hooks.length ? "Catalysts pending" : "Not in an uptrend"}: the exit waits for strength.`;
+      }
     }
   }
   // HOLD-QUAL (qpts 0): always HOLD — flags and catalysts annotate, never flip the badge alone
@@ -6564,8 +6567,16 @@ function crDeskPlan(tkr, view, feats) {
     target = r1.level; targetTxt = fp(r1.level);
     const avg = h ? (h.avg_cost != null ? h.avg_cost : (h.shares ? h.cost / h.shares : null)) : null;
     targetSub = `The ${r1.touches}-touch ceiling, +${((r1.level / px - 1) * 100).toFixed(1)}% — ${r1.touches} rejections = trapped supply waiting there, though each absorbed test also weakens it${r2 ? ` (a close through flips the map toward ${fp(r2.level)})` : ""}. `;
-    if (/AVOID/.test(verd) && h && avg && target > avg) {
-      targetSub += `<b>Swing entries harvest here.</b> The position: this is the trim spot — into strength, above your cost, partial — because the <i>verdict</i> (not the chart) wants this capital elsewhere.`;
+    const offList = h && (h.shariah === "NON-COMPLIANT" || h.shariah === "DOUBTFUL");
+    const zb = h && /AVOID/.test(verd) && !offList ? deskBusiness(tkr) : null;
+    if (offList && avg && target > avg) {
+      targetSub += `<b>Swing entries harvest here.</b> The position: not on the Shariah list and this level is above your cost, so this is the spot to sell into strength.`;
+    } else if (offList) {
+      targetSub += `<b>Swing entries harvest here.</b> The position: not on the Shariah list — no adds, and no sale below your${avg ? " " + fp(avg) : ""} cost.`;
+    } else if (zb && zb.fell) {
+      targetSub += `<b>Swing entries harvest here.</b> The position: the business has weakened (${zb.why}), so selling is allowed${avg && target <= avg ? ", even below your " + fp(avg) + " cost" : ""}; the ceiling is the best-paid spot for it.`;
+    } else if (zb) {
+      targetSub += `<b>Swing entries harvest here.</b> The position: ${zb.known ? "the rating fell on price, not on the business" : "no earlier rating is on record to compare the business against"} — held, no adds. This level is a checkpoint, not an exit.`;
     } else if (h && avg && target <= avg) {
       targetSub += `<b>Swing entries harvest here.</b> The position: this sits below your ${fp(avg)} cost — no selling at a loss; the exit question waits for strength or a verdict change.`;
     } else if (/STRONG|BUY/.test(verd) && !/AVOID/.test(verd)) {

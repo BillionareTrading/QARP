@@ -2076,6 +2076,7 @@ table.cc-table td.cc-why { white-space: normal; min-width: 280px; max-width: 680
 .pd-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--ink-3); vertical-align: 1px; }
 .pd-dot.add { background: var(--pos); } .pd-dot.trim { background: var(--brass); } .pd-dot.hold { background: var(--ink-3); }
 .pd-r.add .pd-line { color: var(--pos); font-weight: 600; }
+.pd-r.trim .pd-line { color: var(--ink); font-weight: 600; }   /* a line that allows a sale is rare: it must not read like a hold */
 .pd-foot { font-size: 11.5px; color: var(--ink-3); margin: 8px 0 0; line-height: 1.5; }
 .pd-last { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 18px; }
 .pd-none { color: var(--ink-2); font-size: 13px; margin: 4px 0; }
