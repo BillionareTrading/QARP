@@ -1802,6 +1802,7 @@ function openDrawer(ticker) {
         ${d.sec_fin.eps ? `<span class="fin-stat">Dil. EPS <b>${d.sec_fin.eps.val < 0 ? "−$" + Math.abs(d.sec_fin.eps.val).toFixed(2) : "$" + d.sec_fin.eps.val.toFixed(2)}</b> ${d.sec_fin.eps.yoy != null ? `<i class="${d.sec_fin.eps.yoy >= 0 ? "pos" : "neg"}">${d.sec_fin.eps.yoy >= 0 ? "+" : ""}${d.sec_fin.eps.yoy}% YoY</i>` : ""}</span>` : ""}
         ${d.sec_fin.net_income ? `<span class="fin-stat">Net income <b>${esc(d.sec_fin.net_income.fmt)}</b>${d.sec_fin.revenue && d.sec_fin.revenue.val ? ` <i class="${d.sec_fin.net_income.val < 0 ? "neg" : "pos"}">${(d.sec_fin.net_income.val / d.sec_fin.revenue.val * 100).toFixed(1)}% margin</i>` : ""}</span>` : ""}
         <span class="fin-src">${d.sec_fin.url ? `<a href="${esc(safeUrl(d.sec_fin.url))}" target="_blank" rel="noopener noreferrer" onclick="openSecDoc(event, this)">${esc(d.sec_fin.form || "")} filed ${esc(d.sec_fin.filed || "")} · EDGAR</a>` : esc(d.sec_fin.period || "")}</span>
+        ${d.sec_fin.newer ? `<div class="er-newer">${secNewerNote(d.sec_fin)}</div>` : ""}
       </div>` : ""}
     ${ab && ab.desc ? `<h4>What the company does</h4><div class="dcf-note">${esc(ab.desc)}</div>` : ""}
 
@@ -4057,6 +4058,14 @@ function renderCalls() {
 }
 
 // Per-holding latest reported financials (SEC EDGAR XBRL — official as-filed GAAP numbers).
+// A row whose company has filed a newer 10-Q / 10-K than the quarter shown (the SEC's figures feed can lag its own
+// filing list). The reader is told, in words, that the figures are the quarter before. 2026-12-13.
+function secNewerNote(f) {
+  const n = f && f.newer;
+  if (!n) return "";
+  const dd = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } catch (e) { return d; } };
+  return `A newer report is on file: ${esc(n.form)} filed ${esc(dd(n.filed))} for the quarter ended ${esc(dd(n.end))}. The SEC's data feed does not carry its figures yet, so the figures here are from the quarter before.`;
+}
 function renderEarnings() {
   const el = document.getElementById("earnings-list");
   if (!el) return;
@@ -4106,6 +4115,7 @@ function renderEarnings() {
         ${f.net_income ? stat("Net income", esc(f.net_income.fmt), null) : ""}
         ${f.margin != null ? statMargin(f) : ""}
       </div>
+      ${f.newer ? `<div class="er-newer">${secNewerNote(f)}</div>` : ""}
       <div class="er-note">As reported (GAAP) — may differ from the “adjusted” figures quoted in headlines.${f.q4 ? " Fourth quarter: the full year less the first nine months, from the annual report (10-K)." : ""}</div>
     </article>`;
   }).join("");
@@ -5028,7 +5038,7 @@ function renderFilings() {
       <th class="left" data-fk="filed">Filing${arrow("filed")}</th></tr></thead><tbody>
     ${rows.map((r) => { const f = r.sec_fin; return `<tr data-ticker="${r.ticker}">
       <td class="left"><span class="tick">${r.ticker}<span class="name">${esc(r.name || "")}</span></span></td>
-      <td class="left"><span class="muted"${f.q4 ? ' title="Fourth quarter: the full year less the first nine months, from the annual report (10-K)"' : ""}>${esc((f.period || "").replace("Q ended ", ""))}</span></td>
+      <td class="left"><span class="muted"${f.q4 ? ' title="Fourth quarter: the full year less the first nine months, from the annual report (10-K)"' : ""}>${esc((f.period || "").replace("Q ended ", ""))}</span>${f.newer ? ` <span class="fin-newer" title="${secNewerNote(f)}">newer report filed</span>` : ""}</td>
       <td><span class="qarp-cell">${fmtNum(r.qarp, 1)}</span></td>
       <td>${f.revenue ? esc(f.revenue.fmt) : '<span class="muted">—</span>'}</td>
       <td>${yoy(f.revenue && f.revenue.yoy)}</td>

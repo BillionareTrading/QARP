@@ -2287,3 +2287,7 @@ table.mv-t > tbody > tr > td { vertical-align: top; }
   table.mv-t > tbody > tr > td.mv-why { grid-column: 1 / -1; grid-row: 3; min-width: 0; font-size: 12.5px; }
   table.mv-hist > tbody > tr > td:first-child { white-space: nowrap; }
 }
+
+/* 2026-12-13: a quarter that is behind the company's own filing list says so, dark, not as a footnote */
+.er-newer { margin-top: 9px; font-size: 11.5px; color: var(--ink); font-weight: 600; }
+.fin-newer { font-size: 10px; color: var(--ink); font-weight: 600; white-space: nowrap; cursor: help; }
