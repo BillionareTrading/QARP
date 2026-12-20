@@ -1021,7 +1021,11 @@ const MACRO_SECTOR_RULES = [
   [["industrial", "construction", "rail", "logistic", "truck", "waste", "business-services", "electrical", "distribution", "hvac", "infra", "safety", "warehouse", "testing", "certification", "water", "aerospace", "machinery", "elevator", "bearing", "automation", "power", "diversified", "test-measurement", "instruments"], "Industrials"],
   // sweep-up rules (2026-07-08): 28 sectors were leaking their RAW 20-28 char names through
   // the fallback and blowing the column wide (the Sector<->Price white-space complaint).
-  [["tech-", "research-subscription"], "Technology"],
+  [["tech-", "technology", "research-subscription"], "Technology"],
+  // 2026-12-20: fourteen one-stock labels (Telecom-Towers, Auto-EV, Technology-EMS ...) were listed raw in the
+  // sector filter. Same groups as the Daily Movers page (daily_movers.py _FIRST_WORD).
+  [["telecom", "commservices", "communication", "media-"], "Communication"],
+  [["auto-ev", "autos-", "education"], "Consumer Disc."],
   [["consumer-education"], "Consumer Disc."],
   [["consumer"], "Consumer Disc."],
   [["reit", "realestate"], "Real Estate"],
@@ -1362,9 +1366,10 @@ function renderTopHoldings() {
   // weight_pct shares the denominator across rows, so ratios match the old value math
   // exactly — and it survives the privacy split (values are owner-tier).
   const holds = [...DATA.portfolio].sort((a, b) => (b.weight_pct || 0) - (a.weight_pct || 0));
-  const total = holds.reduce((s, h) => s + (h.weight_pct || 0), 0) || 1;
   const shown = holds.slice(0, 8);    // eight slim rows since 2026-11-23: the logo cluster under the bars was removed
-  const ws = shown.map((h) => (h.weight_pct || 0) / total * 100);
+  // 2026-12-20: the weight as the table prints it (share of the whole account). It used to be re-based to the
+  // stocks alone, so NVIDIA read 20.2% in this box and 15.5% in the table under it.
+  const ws = shown.map((h) => h.weight_pct || 0);
   const maxW = Math.max(...ws, 1);                 // biggest holding fills the bar; rest scale down
   const bars = shown.map((h, i) =>
     `<div class="hbar-row"><span class="hbar-tk">${esc(h.ticker)}</span><span class="hbar-track"><span class="hbar-fill" style="width:${Math.max(4, ws[i] / maxW * 100).toFixed(1)}%;background:${SECTOR_COLORS[i % SECTOR_COLORS.length]}"></span></span><span class="hbar-pct">${ws[i].toFixed(1)}%</span></div>`
@@ -1404,11 +1409,29 @@ function applyLiveQuote(h, price, dp) {
   }
   if (u) { u.price = price; if (okDp) u.day_pct = +dp.toFixed(2); }
 }
+/* ---------- the real indexes (2026-12-20) ----------
+   The header, the Portfolio boxes and Stay Informed each showed the S&P 500 through the SPY fund, and on the day a
+   fund pays its dividend its price move falls short of the index (Dec 18 2026: SPY +1.15%, S&P 500 +1.46%). The build
+   now bakes the indexes themselves; a closed session shows those. During the session the fast feed's index wins, and
+   the fund is the stand-in only when neither is there. */
+const REAL_IX = { SPY: { sym: "^GSPC", pulse: "spx", name: "S&P 500" }, QQQ: { sym: "^IXIC", pulse: "ndq", name: "Nasdaq Composite" }, DIA: { sym: "^DJI", pulse: null, name: "Dow" } };
+function realIndexQuote(fund, sess) {
+  const r = REAL_IX[fund];
+  if (!r) return null;
+  const p = r.pulse && typeof pulseIx !== "undefined" ? pulseIx[r.pulse] : null;
+  if (p && typeof p.dp === "number" && p.t && etDateOf(p.t) === sess) return { dp: p.dp, c: p.p, d: p.d, t: p.t };
+  if (marketOpenNow()) return null;                       // a baked figure is not shown as the live session's
+  const b = ((DATA.meta && DATA.meta.index_quotes) || {})[r.sym];
+  if (b && typeof b.dp === "number" && (!b.t || etDateOf(b.t) === sess)) return { dp: b.dp, c: b.c, d: b.d, t: b.t };
+  return null;
+}
 function pulseIndex(k, sym) {
   // the real index when the fast feed has it and it belongs to the session the boxes show; else the fund that tracks it
   const sess = marketOpenNow() ? lastSessionDate() : (holdingsLive() ? lastSessionDate() : dataSession());
   const p = pulseIx[k];
   if (p && typeof p.dp === "number" && p.t && etDateOf(p.t) === sess) return { dp: p.dp, level: p.p, d: p.d, real: true };
+  const ri = realIndexQuote(sym, sess);
+  if (ri) return { dp: ri.dp, level: ri.c, d: ri.d, real: true };
   const baked = (DATA.meta && DATA.meta.index_quotes) || {};
   const q = lastIdxQuote[sym] || baked[sym];
   if (q && typeof q.dp === "number" && (!q.t || etDateOf(q.t) === sess)) return { dp: q.dp, level: q.c, d: q.d, real: false };
@@ -2300,7 +2323,8 @@ const FG = (() => {
     const events = (DATA.docket || []).filter((e) => e && e.ticker && e.event_date && e.status !== "resolved")
       .map((e) => ({ t: e.ticker, title: e.event || "", type: e.event_type || "other", date: e.event_date, risk: e.risk || null, why: e.why || null }));
     const mh = DATA.map_history && Array.isArray(DATA.map_history.dates) && DATA.map_history.d ? DATA.map_history : null;
-    const spy = DATA.meta && DATA.meta.index_quotes && DATA.meta.index_quotes.SPY ? num(DATA.meta.index_quotes.SPY.dp) : null;
+    const _iq = (DATA.meta && DATA.meta.index_quotes) || {};
+    const spy = _iq["^GSPC"] ? num(_iq["^GSPC"].dp) : _iq.SPY ? num(_iq.SPY.dp) : null;
     return { sess, hsess, built: DATA.meta.built_at || null, universe, holdings, events, hist: mh, spy: hsess === sess ? spy : null,
       live: typeof marketOpenNow === "function" && marketOpenNow() && sess === etIso() };
   }
@@ -4181,7 +4205,7 @@ async function renderDailyTicker() {
   const syms = [{ l: "S&P 500", s: "SPY" }, { l: "Nasdaq", s: "QQQ" }, { l: "Dow", s: "DIA" }];
   const cards = await Promise.all(syms.map(async (ix) => {
     try {
-      const q = await fetchQuote(ix.s);
+      const q = realIndexQuote(ix.s, marketOpenNow() ? lastSessionDate() : dataSession()) || await fetchQuote(ix.s);
       if (!q || typeof q.dp !== "number") throw 0;
       const up = (q.d || 0) >= 0;
       return `<span class="pt-item"><b>${esc(ix.l)}</b> <span class="${up ? "pos" : "neg"}">${up ? "▲" : "▼"} ${Math.abs(q.dp).toFixed(2)}%</span></span>`;
@@ -4623,6 +4647,16 @@ async function renderIndexes() {
       } catch (e) { q = null; }
     }
     if (!q) q = lastIdxQuote[ix.sym] || null;
+    const ri = realIndexQuote(ix.sym, marketOpenNow() ? lastSessionDate() : dataSession());
+    if (ri) {
+      if (ri.t && ri.t > latestT) latestT = ri.t;
+      const upR = (ri.d || 0) >= 0;
+      return `<div class="idx-card ${upR ? "up" : "down"}">
+      <div class="idx-name">${esc(REAL_IX[ix.sym].name)}</div>
+      <div class="idx-pct ${upR ? "pos" : "neg"}">${upR ? "▲" : "▼"} ${Math.abs(ri.dp).toFixed(2)}%</div>
+      <div class="idx-price">${fmtNum(ri.c, 2)} <span class="${upR ? "pos" : "neg"}">${ri.d >= 0 ? "+" : "−"}${fmtNum(Math.abs(ri.d), 2)}</span></div>
+    </div>`;
+    }
     if (!q) return `<div class="idx-card"><div class="idx-top"><span class="idx-name">${esc(ix.label)}</span></div><div class="idx-level muted">—</div></div>`;
     if (q.t && q.t > latestT) latestT = q.t;
     const up = (q.d || 0) >= 0;
