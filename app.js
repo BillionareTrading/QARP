@@ -4182,9 +4182,20 @@ function renderRatings() {
   const el = document.getElementById("ratings-list");
   if (!el) return;
   const rows = (SIGNALS && SIGNALS.ratings) || [];
-  if (!rows.length) { el.innerHTML = `<p class="muted">No recent analyst calls on Jaleel's holdings or universe names — this refreshes with the daily signals run.</p>`; return; }
+  // 2026-12-21: the paid ratings feed ended on 17 Dec 2026; the rows now come from Yahoo, which can be weeks behind.
+  // The page says which source it is and the date of its newest row, so an old table is never read as current.
+  const fd = (SIGNALS && SIGNALS.feeds) || {};
+  const nice = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } catch (e) { return d; } };
+  const srcNote = fd.analyst_rows === "Yahoo"
+    ? `Source: Yahoo Finance analyst actions, last three weeks.${fd.analyst_newest ? ` Newest action Yahoo has given this site: <b>${esc(nice(fd.analyst_newest))}</b>.` : ""} Yahoo's table can run days or weeks behind, so a recent rating change may be missing here.`
+    : "";
+  if (!rows.length) {
+    el.innerHTML = `<p class="muted">No analyst rating changes on record for the stocks listed on this site${fd.analyst_rows === "Yahoo" ? " in the last three weeks" : ""}.</p>`
+      + (srcNote ? `<p class="muted">${srcNote}</p>` : "");
+    return;
+  }
   const fmtDate = (d) => { try { const x = new Date(d + "T12:00:00"); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getMonth()] + " " + x.getDate(); } catch (e) { return d; } };
-  el.innerHTML = rows.map((r) => {
+  el.innerHTML = (srcNote ? `<p class="muted rt-src">${srcNote}</p>` : "") + rows.map((r) => {
     const up = r.upside;
     const sign = up == null ? "flat" : up > 3 ? "pos" : up < -3 ? "neg" : "flat";
     const upTxt = up == null ? "no price target" : `sees ${up >= 0 ? "+" : ""}${up}% from here`;
