@@ -999,7 +999,7 @@ function renderVerdictSummary() {
       ${verdictBadge(v)}
     </div>`).join("");
   document.getElementById("verdict-chart").innerHTML =
-    `<p class="card-note" style="margin:6px 0 16px">${list.length} ${uIndex} Shariah-compliant names scored</p>
+    `<p class="card-note" style="margin:6px 0 16px">${list.length} ${uIndex === "US" ? "US " : uIndex === "World" ? "non-US " : ""}Shariah-compliant names scored</p>
      <div class="vbar-stack">${bar}</div>
      <div class="vstats">${tiles}</div>`;
 }
@@ -3183,9 +3183,12 @@ function renderWeather() {
 // The Docket — dated catalysts ahead, from the persisted event ledger (DATA.docket).
 // Events are frozen at first sighting and survive Grok's day-to-day SET/NONE flapping;
 // a row leaves only when its date passes (then shows struck-through for a few days).
+// Whole calendar days from today's New York date. 2026-12-21: noon-of-target minus local midnight came to N+0.5 and
+// rounded up, so the holdings table said "Jan 13 · 24d" while Key Dates (and the calendar) said 23 days.
 function daysToDate(iso) {
   if (!iso) return null;
-  return Math.round((new Date(iso + "T12:00:00") - new Date(new Date().toDateString())) / 86400000);
+  const t = Date.parse(String(iso).slice(0, 10) + "T00:00:00Z"), n = Date.parse(etToday() + "T00:00:00Z");
+  return isNaN(t) ? null : Math.round((t - n) / 86400000);
 }
 function paperDate(iso) {
   if (!iso) return "";
@@ -4870,7 +4873,7 @@ function pDateRowHtml(e) {
   const d = new Date(e.date + "T12:00:00");
   const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()];
   const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()];
-  const daysOut = Math.round((d - new Date()) / 86400000);
+  const daysOut = daysToDate(e.date);
   const hour = e.hour === "bmo" ? "before open" : e.hour === "amc" ? "after close" : "";
   return `<div class="date-row">
     <div class="date-when"><span class="date-day">${mon} ${d.getDate()}</span><span class="date-wd">${wd}${daysOut >= 0 ? ` · ${daysOut}d` : ""}</span></div>
