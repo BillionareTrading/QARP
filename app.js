@@ -368,12 +368,28 @@ function renderControlCenter() {
   const grading = trigs.length ? `<div class="cc-pane"><table class="cc-table cc-grade"><thead><tr><th>Trigger</th><th class="num">21 days graded</th><th class="num">Right</th><th class="num">63 days graded</th><th class="num">Right</th></tr></thead><tbody>
       ${trigs.map((t) => { const o = c.by_trig[t] || {}; return `<tr><td>${esc(trigWords(t) || t)}</td><td class="num">${cn(o["21"])}</td><td class="num"><b>${ch(o["21"])}</b></td><td class="num">${cn(o["63"])}</td><td class="num"><b>${ch(o["63"])}</b></td></tr>`; }).join("")}</tbody></table></div>`
     : `<div class="cc-empty">Starts with the ratings opened after October 30, 2026; older ratings carry no stated odds.</div>`;
+  // 5. owner's list (2026-12-21, "Build the list"): stocks that would be BUY or better at band 4+ if a fair value were cut
+  // only when a business score fell. Rides in private.enc (fair_value_cuts.py); changes no rating shown anywhere.
+  const fvc = (PRIV && PRIV.fair_value_cuts) || null, fvRows = (fvc && fvc.rows) || [];
+  const uniBy = new Map((DATA.universe || []).map((x) => [x.ticker, x]));
+  const isBuy = (v) => /^(BUY|STRONG BUY|STRONGEST)$/.test(v || "");
+  const fvTable = fvRows.length ? `<div class="cc-pane"><table class="cc-table" style="min-width:860px"><thead><tr><th>Stock</th><th>Rating shown</th><th class="num">Band</th><th class="num">Price</th><th class="num">Fair value before cuts</th><th class="num">Above price</th><th>Rating without cuts</th><th class="num">Cuts set aside</th></tr></thead><tbody>
+    ${fvRows.map((r) => { const u = uniBy.get(r.t) || {}, px = u.price != null ? u.price : r.price, up = px ? (r.fv / px - 1) * 100 : null, v = u.verdict || r.v;
+      return `<tr data-ticker="${esc(r.t)}"><td class="cc-stk"><b>${esc(r.t)}</b>${owned.has(r.t) ? '<span class="cc-own">owned</span>' : ""}<span class="cc-nm">${esc(r.n || "")}</span></td>
+      <td>${badge(v)}</td><td class="num">${u.dcf != null ? Number(u.dcf).toFixed(1) : Number(r.band).toFixed(1)}</td>
+      <td class="num">${fmtNum(px, 2)}</td><td class="num">${fmtNum(r.fv, 2)}<div class="cc-sub">set ${esc(r.set || "")}</div></td>
+      <td class="num"><b>${up == null ? "—" : fmtPct(up, 0)}</b></td>
+      <td>${badge(r.rv)}<span class="cc-was">band ${esc(String(r.rb))}</span></td>
+      <td class="num">${esc(String(r.cuts))}<div class="cc-sub">latest ${esc(r.last || "—")}</div></td></tr>`; }).join("")}
+    </tbody></table></div>` : `<div class="cc-empty">${fvc ? "No stock is on this list today." : "This list arrives with the next data update."}</div>`;
+  const fvSec = `<div class="cc-sec"><h3>Fair value cut with no change in the business · ${fvRows.length}</h3><span>BUY or better at band 4+ if a fair value were cut only when a business score fell · ${fvRows.filter((r) => isBuy((uniBy.get(r.t) || {}).verdict || r.v)).length} are rated BUY on the site (listed first) · a study list, not picks: the rule has not passed its test (next run after Feb 10, 2027)</span></div>${fvTable}`;
   el.innerHTML = `<div class="cc">
     <div class="cc-kick"><div><b>Control Center</b> · owner view · times in Riyadh</div><div>Nothing here appears on the public pages · tap a row to open the stock</div></div>
     <div class="cc-strip">${strip}</div>
     <div class="cc-ledger">${ledgerHtml}</div>
     <div class="cc-sec"><h3>Flagged ratings · ${rows.length}</h3><span>${flagLine || "none"}</span></div>
     ${flagged}
+    ${fvSec}
     <div class="cc-sec"><h3>Grading by re-read trigger</h3><span>every re-read graded against SPUS after 21 and 63 trading days</span></div>
     ${grading}
   </div>`;
