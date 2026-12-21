@@ -2036,7 +2036,7 @@ function buildCreadContext(ticker) {
     u.catalyst ? `Catalyst (shadow factor): ${u.catalyst.label} — ${u.catalyst.note || ""}` : "",
     u.insider ? `Insider activity: ${u.insider}.` : "",
     u.mktcap_b != null ? `Market cap ~$${fmtNum(u.mktcap_b, 1)}B.` : "",
-    news && news.title ? `Latest headline (Benzinga): ${news.title}` : "",
+    news && news.title ? `Latest headline (${news.src || "Benzinga"}): ${news.title}` : "",
     p ? (privUnlocked() ? `User OWNS this: ${fmtShares(p.shares)} sh, ${fmtPct(p.gain_pct)} unrealized.`
                         : `User OWNS this: ${fmtPct(p.gain_pct)} unrealized (size owner-private).`) : "Not currently held.",
     pulse ? `Live X social pulse: ${pulse.sentiment_label} ${pulse.sentiment_score}/100, buzz ${pulse.buzz}. ${pulse.theme || ""}` : "",
@@ -3858,7 +3858,7 @@ function renderSectorSignals() {
 function bzHoldingNewsHtml(ticker) {
   const hn = SIGNALS && SIGNALS.holding_news && SIGNALS.holding_news[ticker];
   if (!hn || !hn.title) return "";
-  return `<h4>Latest headline <span class="bz-tag">Benzinga</span></h4>`
+  return `<h4>Latest headline <span class="bz-tag">${esc(hn.src || "Benzinga")}</span></h4>`
     + `<a class="bz-news" href="${esc(safeUrl(hn.url))}" target="_blank" rel="noopener noreferrer">`
     + `${hn.wiim ? `<span class="bz-wiim">Why it's moving</span> ` : ""}${esc(hn.title)} `
     + `<span class="bz-time">${relTime(hn.ts)}</span></a>`;
@@ -3870,7 +3870,7 @@ function bzFeed({ tickers = null, relOnly = false } = {}) {
   const held = new Set((typeof DATA !== "undefined" && DATA.portfolio) ? DATA.portfolio.map((h) => h.ticker) : []);
   return arr
     .filter((n) => n.title && n.url && (!relOnly || n.rel) && (!tickers || (n.tickers || []).some((t) => tickers.has(t))))
-    .map((n) => ({ headline: n.title, url: n.url, source: "Benzinga", datetime: n.ts, image: "",
+    .map((n) => ({ headline: n.title, url: n.url, source: n.source || "Benzinga", datetime: n.ts, image: "",
                    _rel: typeof n.relevance === "number" ? n.relevance : null,   // embedding relevance score
                    _hold: !!n.rel,                                               // mentions a holding/universe name
                    _tk: tickers ? (n.tickers || []).find((t) => tickers.has(t))
