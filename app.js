@@ -4744,9 +4744,16 @@ function isTrustedSource(it) {
 // and hard-drop a few unambiguous non-finance topics. Company-news (per-ticker) skips this — it's
 // already relevant by definition.
 const NEWS_OFFTOPIC = /\b(romance novel|gay romance|love stor|horoscope|astrology|zodiac|recipe|celebrity|kardashian|royal wedding|dating app|skincare|makeup|fashion week|red carpet|box office|gift guide)\b/i;
-const NEWS_FINANCE = /(\bstocks?\b|\bshares?\b|\bmarket|nasdaq|dow jones|s&p|\bindex(es)?\b|earnings|revenue|profit|guidance|dividend|\bipo\b|merger|acquisition|buyout|federal reserve|\bfed\b|interest rate|rate (cut|hike)|inflation|\bcpi\b|\bppi\b|\bgdp\b|jobs report|payrolls?|unemployment|tariff|crude|oil price|\bbond|\byield|treasury|\bdollar\b|\bcrypto|bitcoin|analyst|upgrade|downgrade|price target|quarterly|sec filing|buyback|layoffs?|valuation|hedge fund|\betf\b|wall street|econom(y|ic|ics)|recession|stimulus|deficit|billion|trillion|\$[0-9]|\b[0-9]+%)/i;
+const NEWS_FINANCE = /(\bstocks?\b|\bshares?\b|\bmarket|nasdaq|dow jones|s&p|\bindex(es)?\b|earnings|revenue|profit|guidance|dividend|\bipo\b|merger|acquisition|buyout|federal reserve|\bfed\b|interest rate|rate (cut|hike)|inflation|\bcpi\b|\bppi\b|\bgdp\b|jobs report|payrolls?|unemployment|tariff|crude|oil price|\bbond|\byield|treasury|\bdollar\b|\bcrypto|bitcoin|analyst|upgrade|downgrade|price target|quarterly|sec filing|buyback|layoffs?|valuation|hedge fund|\betf\b|wall street|econom(y|ic|ics)|recession|stimulus|deficit|billion|trillion|\$[0-9][0-9.,]* ?(million|bn\b|m\b)|\b[0-9]+%)/i;
+// 2026-12-21: careers and lifestyle pieces were passing as finance ("The mail carrier earning $44K a year who wants
+// to be a TikTok star" matched "$4"; "feel weird about a friend's big work win" matched "shares" in "expert shares
+// her advice"). Three changes: a bare dollar figure no longer counts (only millions and up), "shares" used as a verb
+// does not count, and the publishers' careers, lifestyle and shopping sections are dropped by their link.
+const NEWS_OFFTOPIC_URL = /cnbc\.com\/(make-it|select)\/|\/(lifestyle|personal-finance\/careers|careers|travel|style|entertainment|sports|wellness|horoscopes?)\//i;
+const NEWS_SHARES_VERB = /\bshares? (her|his|their|its|the|a|an|how|why|what|some|one|\d+) (best |top )?(advice|tips?|story|stories|secrets?|thoughts?|lessons?|habits?|ways?|rules?|routine)/gi;
 function isMarketRelevant(it) {
-  const t = ((it.headline || "") + " " + (it.summary || "")).toLowerCase();
+  if (NEWS_OFFTOPIC_URL.test(it.url || "")) return false;
+  const t = ((it.headline || "") + " " + (it.summary || "")).toLowerCase().replace(NEWS_SHARES_VERB, " ");
   if (NEWS_OFFTOPIC.test(t)) return false;
   return NEWS_FINANCE.test(t);
 }
