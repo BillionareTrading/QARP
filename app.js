@@ -1594,7 +1594,7 @@ function renderEtfSleeve() {
   const unlocked = privUnlocked();
   const cols = [
     { label: "Company", left: true, fmt: (s) => `<b>${s.ticker}</b> <span class="muted">${esc(s.name || "")}</span>` },
-    { label: "Shares", fmt: (s) => (unlocked ? (s.shares == null ? "—" : (s.shares % 1 ? s.shares.toFixed(2) : s.shares)) : lockUSD()) },
+    { label: "Shares", fmt: (s) => (unlocked ? (s.shares == null ? "—" : (s.shares % 1 ? s.shares.toFixed(2) : s.shares)) : lockSH()) },
     { label: "Avg cost", fmt: (s) => (s.avg_cost == null ? "—" : fmtUSD(s.avg_cost, 2)) },
     { label: "Price", fmt: (s) => (s.price == null ? "—" : `<span${s.price_asof ? ` title="last quote ${esc(String(s.price_asof))}"` : ""}>${fmtUSD(s.price, 2)}</span>`) },
     { label: "Day", fmt: (s) => `<span class="cell-day ${signClass(s.day_pct)}">${fmtPct(s.day_pct)}</span>` },
@@ -3246,7 +3246,7 @@ function esSlateItem(d) {
     .toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   const eps = d.eps && d.eps.avg != null ? `$${fmtNum(d.eps.avg, 2)} EPS` : "";
   const yy = d.rev && d.rev.growth != null ? ` (${d.rev.growth >= 0 ? "+" : ""}${Math.round(d.rev.growth * 100)}% y/y)` : "";
-  const rev = d.rev && d.rev.avg ? `${edMoney(d.rev.avg)} rev${yy}` : "";
+  const rev = d.rev && d.rev.avg ? `${edMoney(d.rev.avg, d.rev_ccy)} rev${yy}` : "";
   const street = (eps || rev) ? `Street: ${[eps, rev].filter(Boolean).join(" · ")}` : "";
   const rv = d.revisions || {};
   const bits = [
@@ -6769,12 +6769,17 @@ const ED_LABEL_HELP = {
 };
 const edT = (k) => ` title="${esc(ED_HELP[k] || "")}"`;
 
-function edMoney(n) {
+// 2026-12-27: revenue consensus comes in the company's reporting currency (TSM: Taiwan dollars,
+// NT$1,711.9B, about US$54B), so it carries its own sign; no currency on file = US dollars.
+const ED_CCY = { USD: "$", TWD: "NT$", EUR: "€", GBP: "£", JPY: "¥", CNY: "CN¥", HKD: "HK$",
+  CAD: "C$", AUD: "A$", CHF: "CHF ", KRW: "₩", INR: "₹", DKK: "DKK ", SEK: "SEK ", BRL: "R$" };
+function edMoney(n, ccy) {
   if (n == null || n === 0) return "—";  // 0 = Yahoo's empty-pool placeholder, never real revenue
+  const c = !ccy ? "$" : (ED_CCY[ccy] || `${ccy} `);
   const a = Math.abs(n);
-  if (a >= 1e9) return `$${(n / 1e9).toFixed(1)}B`;
-  if (a >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
-  return `$${fmtNum(n, 2)}`;
+  if (a >= 1e9) return `${c}${(n / 1e9).toFixed(1)}B`;
+  if (a >= 1e6) return `${c}${(n / 1e6).toFixed(1)}M`;
+  return `${c}${fmtNum(n, 2)}`;
 }
 function edDateTxt(iso) {
   const d = new Date(iso + "T12:00:00");
@@ -6862,7 +6867,7 @@ function edUpTips(e) {
   t.yoy = e.eps_yoy == null || eps.year_ago == null ? `No year-ago EPS on file for ${tk}.` :
     `${edD(eps.avg)} expected vs ${edD(eps.year_ago)} in the same quarter a year ago: ${edP(e.eps_yoy)}.`;
   t.revenue = !rev.avg ? `No revenue consensus on file for ${tk}.` :
-    `Analysts expect revenue of ${edMoney(rev.avg)}` + (e.rev_yoy == null ? "." : `, ${edP(e.rev_yoy)} on the same quarter a year ago.`);
+    `Analysts expect revenue of ${edMoney(rev.avg, e.rev_ccy)}` + (e.rev_yoy == null ? "." : `, ${edP(e.rev_yoy)} on the same quarter a year ago.`);
   let r = (!up && !dn) ? `No analyst changed their ${tk} EPS estimate in the last 30 days.`
     : `In the last 30 days ${up} analyst${up === 1 ? "" : "s"} raised and ${dn} cut their ${tk} EPS estimate` +
       (up > dn ? ": more raises than cuts." : dn > up ? ": more cuts than raises." : ": raises and cuts cancel out.");
@@ -6916,7 +6921,7 @@ function edUpRow(e) {
   const sess = e.hour ? e.hour.toUpperCase() : "—";
   const date = `${edShort(e.print_date)}${e.days_to_print === 0 ? `<span class="ed-n">today</span>` : ""}`;
   const cons = eps.avg == null ? edNA : `${edEps(eps.avg)}<span class="ed-n">(${eps.n == null ? "?" : eps.n})</span>`;
-  const revenue = rev.avg ? `${edMoney(rev.avg)}${e.rev_yoy == null ? "" : `<span class="ed-n ${signClass(e.rev_yoy)}">${fmtPct(e.rev_yoy, 0)}</span>`}` : edNA;
+  const revenue = rev.avg ? `${edMoney(rev.avg, e.rev_ccy)}${e.rev_yoy == null ? "" : `<span class="ed-n ${signClass(e.rev_yoy)}">${fmtPct(e.rev_yoy, 0)}</span>`}` : edNA;
   const setup = e.setup ? `${edLab(e.setup)}${e.at_highs ? `<span class="ed-mark" title="${esc(ED_LABEL_HELP["AT HIGHS"])}">AT HIGHS</span>` : ""}` : (e.at_highs ? `<span class="ed-mark" title="${esc(ED_LABEL_HELP["AT HIGHS"])}">AT HIGHS</span>` : edNA);
   return `<tr class="ed-r" data-tk="${esc(e.tk)}" onclick="edToggle(this)">
     <td${edTip(tp.tk)}><span class="ed-tk">${esc(e.tk)}</span></td>
@@ -6940,7 +6945,7 @@ function edUpDetail(e) {
     ${edKv("EPS consensus", `${edEps(eps.avg)}<span class="ed-n">n=${eps.n == null ? "?" : eps.n}</span>`)}
     ${edKv("Low / high", eps.low == null ? edNA : `${edEps(eps.low)} / ${edEps(eps.high)}`)}
     ${edKv("Year-ago EPS", eps.year_ago == null ? edNA : `${edEps(eps.year_ago)}${e.eps_yoy == null ? "" : `<span class="ed-n">${fmtPct(e.eps_yoy)} YoY</span>`}`)}
-    ${edKv("Revenue consensus", rev.avg ? `${edMoney(rev.avg)}${e.rev_yoy == null ? "" : `<span class="ed-n ${signClass(e.rev_yoy)}">${fmtPct(e.rev_yoy)} YoY</span>`}` : edNA)}
+    ${edKv("Revenue consensus", rev.avg ? `${edMoney(rev.avg, e.rev_ccy)}${e.rev_yoy == null ? "" : `<span class="ed-n ${signClass(e.rev_yoy)}">${fmtPct(e.rev_yoy)} YoY</span>`}` : edNA)}
     ${edKv("FY EPS consensus", fy.avg == null ? edNA : `${edEps(fy.avg)}<span class="ed-n">n=${fy.n == null ? "?" : fy.n}${fy.end ? " · FY to " + esc(edShort(fy.end, true)) : ""}</span>`)}
     ${edKv("Revisions 30d / 7d", `${edRevisions(e.revisions)}<span class="ed-n">${(e.revisions || {}).up7 || 0} ↑ ${(e.revisions || {}).dn7 || 0} ↓ 7d</span>`)}
     ${e.ladder ? `<h4 style="margin-top:6px">EPS estimate, trailing 90 days</h4>${edLadder(e.ladder)}` : ""}
@@ -6986,7 +6991,7 @@ function edRepDetail(r) {
     : "not yet available";
   const cons = `<div class="ed-blk"><h4>Consensus before the report${r.period ? ` · quarter to ${esc(edShort(r.period, true))}` : ""}</h4>
     ${edKv("EPS consensus", `${edEps(r.consensus)}<span class="ed-n">n=${r.eps_n == null ? "?" : r.eps_n}</span>`)}
-    ${edKv("Revenue consensus", r.rev_consensus ? edMoney(r.rev_consensus) : edNA)}
+    ${edKv("Revenue consensus", r.rev_consensus ? edMoney(r.rev_consensus, r.rev_ccy) : edNA)}
     ${edKv("FY EPS consensus", r.fy_frozen == null ? edNA : `${edEps(r.fy_frozen)}${r.fy_now == null ? "" : ` → ${edEps(r.fy_now)}<span class="ed-n ${signClass(fyChg)}">${fmtPct(fyChg)}</span>`}`)}
     ${edKv("Revisions 30d before the report", edRevisions(r.revisions))}
     ${edKv("Consensus as of", r.frozen_at ? esc(edShort(r.frozen_at, true)) : edNA)}
@@ -6994,7 +6999,7 @@ function edRepDetail(r) {
   const res = `<div class="ed-blk"><h4>Result</h4>
     ${edKv("Actual EPS", `${edEps(r.actual)}${r.result ? `<span class="ed-n">${esc(r.result)}</span>` : ""}`)}
     ${edKv("EPS surprise", edSurprise(r.actual, r.consensus, r.surprise_pct))}
-    ${edKv("Revenue, actual vs consensus", r.rev_actual ? `${edMoney(r.rev_actual)}<span class="ed-n">vs ${edMoney(r.rev_consensus)}</span> ${edPct(r.rev_surprise_pct)}` : edNA)}
+    ${edKv("Revenue, actual vs consensus", r.rev_actual ? `${edMoney(r.rev_actual, r.rev_ccy)}<span class="ed-n">vs ${edMoney(r.rev_consensus, r.rev_ccy)}</span> ${edPct(r.rev_surprise_pct)}` : edNA)}
     ${edKv("Guidance", edGuide(r))}
     ${edKv("Guidance source", `<span class="ed-n" style="margin:0">${gsrc}</span>`)}
     ${r.guide_quote ? edKv("From the release", `<span class="ed-n" style="margin:0">“${esc(r.guide_quote)}”</span>`) : ""}
