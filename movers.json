@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-29 22:49Z",
+ "made_at": "2026-12-30 22:45Z",
  "labels": [
   [
    "earnings",
@@ -46,6 +46,377 @@
   "down 20%+"
  ],
  "days": [
+  {
+   "date": "2026-12-30",
+   "prev": "2026-12-29",
+   "made_at": "2026-12-30 22:43Z",
+   "bench": {
+    "S&P 500": -0.84,
+    "Nasdaq Composite": -0.83,
+    "Russell 2000 (small companies)": -1.53,
+    "S&P 500 equal weight": -0.92
+   },
+   "all": {
+    "n": 681,
+    "median": -1.09,
+    "up": 112,
+    "down": 566,
+    "up5": 7,
+    "down5": 5
+   },
+   "same_way": 566,
+   "priced": 681,
+   "listed": 686,
+   "counts": {
+    "up 20%+": 0,
+    "up 10-20%": 2,
+    "up 5-10%": 5,
+    "up 0-5%": 105,
+    "unchanged": 3,
+    "down 0-5%": 561,
+    "down 5-10%": 5,
+    "down 10-20%": 0,
+    "down 20%+": 0
+   },
+   "causes": {
+    "earnings": {
+     "up": 0,
+     "down": 0
+    },
+    "filing": {
+     "up": 0,
+     "down": 0
+    },
+    "analyst": {
+     "up": 0,
+     "down": 0
+    },
+    "news": {
+     "up": 0,
+     "down": 1
+    },
+    "rumor": {
+     "up": 0,
+     "down": 0
+    },
+    "sector": {
+     "up": 3,
+     "down": 1
+    },
+    "market": {
+     "up": 0,
+     "down": 0
+    },
+    "none": {
+     "up": 4,
+     "down": 3
+    }
+   },
+   "read": 12,
+   "note": {
+    "why": "A broad fall. The S&P 500 fell 0.84% and the equal-weight fund 0.92%; the median listed stock fell 1.09%, with 112 stocks up and 566 down. The Nasdaq Composite fell 0.83% and the Russell 2000 (small companies) 1.53%.\n\nNo named source gave one cause for the fall. Benzinga reported at midday that the Dow was down more than 300 points and that US crude oil inventories had risen. Benzinga also reported that cybersecurity stocks rallied against the falling market as a run of cyberattacks spread, from Google (which had confirmed the theft of Gemini code on Tuesday) to the state of Wyoming.\n\nEvery sector's median stock fell. Consumer Disc. fell most (median -1.78%, 5 up and 82 down; XLY -0.62%), then Materials (median -1.75%, 2 up and 41 down; XLB -1.70%) and Semiconductors (median -1.23%, 3 up and 53 down; SMH -1.55%). Technology held best (median -0.10%, 61 up and 69 down; XLK -0.63%), carried by software: all 5 listed cybersecurity software stocks rose, median +7.74%.\n\nOnly 12 of 681 listed stocks moved 5% or more (7 up, 5 down), and none of those moves came from a company's results. Three rose with the cybersecurity group. The largest move was BlackBerry, up 11.66%; no cause was found.",
+    "sources": [
+     "Benzinga, \"Dow Dips Over 300 Points; US Crude Oil Inventories Rise\"",
+     "Benzinga, \"CrowdStrike, Cyber Stocks Rally as Hacks Spread: Stock Market Today\"",
+     "Benzinga, \"Google Confirms Gemini Code Theft — Why Are Palo Alto Networks and Crowdstrike Rallying\""
+    ]
+   },
+   "sectors": [
+    {
+     "n": 87,
+     "median": -1.78,
+     "up": 5,
+     "down": 82,
+     "up5": 0,
+     "down5": 3,
+     "name": "Consumer Disc.",
+     "etf": "XLY",
+     "etf_move": -0.62
+    },
+    {
+     "n": 43,
+     "median": -1.75,
+     "up": 2,
+     "down": 41,
+     "up5": 0,
+     "down5": 0,
+     "name": "Materials",
+     "etf": "XLB",
+     "etf_move": -1.7
+    },
+    {
+     "n": 56,
+     "median": -1.23,
+     "up": 3,
+     "down": 53,
+     "up5": 0,
+     "down5": 0,
+     "name": "Semiconductors",
+     "etf": "SMH",
+     "etf_move": -1.55
+    },
+    {
+     "n": 43,
+     "median": -1.22,
+     "up": 3,
+     "down": 40,
+     "up5": 0,
+     "down5": 0,
+     "name": "Energy",
+     "etf": "XLE",
+     "etf_move": -0.7
+    },
+    {
+     "n": 153,
+     "median": -1.2,
+     "up": 8,
+     "down": 144,
+     "up5": 0,
+     "down5": 0,
+     "name": "Industrials",
+     "etf": "XLI",
+     "etf_move": -0.73
+    },
+    {
+     "n": 6,
+     "median": -1.08,
+     "up": 0,
+     "down": 6,
+     "up5": 0,
+     "down5": 0,
+     "name": "Financials",
+     "etf": "XLF",
+     "etf_move": -0.96
+    },
+    {
+     "n": 22,
+     "median": -0.98,
+     "up": 2,
+     "down": 20,
+     "up5": 0,
+     "down5": 0,
+     "name": "Consumer Staples",
+     "etf": "XLP",
+     "etf_move": -1.28
+    },
+    {
+     "n": 129,
+     "median": -0.72,
+     "up": 25,
+     "down": 104,
+     "up5": 0,
+     "down5": 1,
+     "name": "Healthcare",
+     "etf": "XLV",
+     "etf_move": -0.56
+    },
+    {
+     "n": 6,
+     "median": -0.25,
+     "up": 3,
+     "down": 3,
+     "up5": 0,
+     "down5": 0,
+     "name": "Communication",
+     "etf": "XLC",
+     "etf_move": -1.31
+    },
+    {
+     "n": 132,
+     "median": -0.1,
+     "up": 61,
+     "down": 69,
+     "up5": 7,
+     "down5": 1,
+     "name": "Technology",
+     "etf": "XLK",
+     "etf_move": -0.63
+    }
+   ],
+   "groups": [
+    {
+     "n": 42,
+     "median": -1.15,
+     "up": 11,
+     "down": 31,
+     "up5": 0,
+     "down5": 0,
+     "name": "Suppliers to AI data centres (outside chips)"
+    }
+   ],
+   "movers": [
+    {
+     "t": "BB",
+     "n": "BlackBerry Limited",
+     "m": 11.66,
+     "s": "Technology",
+     "b": "up 10-20%",
+     "c": "none",
+     "w": "No cause found. No filing, report or rating change was found for the session; the one headline on file (Stocktwits, 1:06 am ET) is a retail-sentiment piece about the year, not a company announcement. Technology stocks were flat (median -0.10%).",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "RBRK",
+     "n": "Rubrik, Inc.",
+     "m": 10.17,
+     "s": "Technology",
+     "b": "up 10-20%",
+     "c": "sector",
+     "w": "Rose with the cybersecurity software stocks: all 5 listed ones rose, median +7.74%. Benzinga reported that cybersecurity stocks rallied as cyberattacks spread, after Google confirmed the theft of Gemini code. No company announcement was found; a Yahoo Finance piece (11:03 am ET) carried the CEO's comments on AI-driven cyberattacks.",
+     "src": "Software-Cybersecurity peers: 5 of 5 up, median +7.74%; Benzinga, \"CrowdStrike, Cyber Stocks Rally as Hacks Spread: Stock Market Today\"",
+     "l": "https://www.benzinga.com/markets/equities/26/12/64512392/stock-market-today-cyber-stocks-add-61-billion-dow-falls",
+     "by": "desk",
+     "d": "news"
+    },
+    {
+     "t": "NTSK",
+     "n": "Netskope, Inc.",
+     "m": 8.17,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "sector",
+     "w": "Rose with the cybersecurity software stocks: all 5 listed ones rose, median +7.74%, which Benzinga tied to a run of cyberattacks. Rosenblatt also raised its target to $48 from $38 before the open (8:01 am ET) and kept its rating; with the peers explaining the move, the target change is not counted as the cause.",
+     "src": "Software-Cybersecurity peers: 5 of 5 up, median +7.74%; Benzinga, \"CrowdStrike, Cyber Stocks Rally as Hacks Spread: Stock Market Today\"; MT Newswires, \"Rosenblatt Adjusts Price Target on Netskope to $48 From $38, Maintains Buy Rating\"",
+     "l": "https://www.benzinga.com/markets/equities/26/12/64512392/stock-market-today-cyber-stocks-add-61-billion-dow-falls",
+     "by": "desk",
+     "d": "news"
+    },
+    {
+     "t": "S",
+     "n": "SentinelOne, Inc.",
+     "m": 7.74,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "sector",
+     "w": "Rose with the cybersecurity software stocks: all 5 listed ones rose, median +7.74%. Benzinga reported that cybersecurity stocks rallied as cyberattacks spread, after Google confirmed the theft of Gemini code. No company announcement was found.",
+     "src": "Software-Cybersecurity peers: 5 of 5 up, median +7.74%; Benzinga, \"CrowdStrike, Cyber Stocks Rally as Hacks Spread: Stock Market Today\"",
+     "l": "https://www.benzinga.com/markets/equities/26/12/64512392/stock-market-today-cyber-stocks-add-61-billion-dow-falls",
+     "by": "desk",
+     "d": "news"
+    },
+    {
+     "t": "FSLY",
+     "n": "Fastly, Inc.",
+     "m": 6.7,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No cause found. No filing, report date, rating change or company headline was found for the session. Technology stocks were flat (median -0.10%).",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "NABL",
+     "n": "N-able",
+     "m": 5.95,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No cause found. No filing, report date, rating change or company headline was found for the session. Technology stocks were flat (median -0.10%).",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "CVLT",
+     "n": "Commvault Systems",
+     "m": 5.28,
+     "s": "Technology",
+     "b": "up 5-10%",
+     "c": "none",
+     "w": "No cause found. No filing, report date, rating change or company headline was found for the session. Technology stocks were flat (median -0.10%).",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "THO",
+     "n": "Thor Industries",
+     "m": -5.0,
+     "s": "Consumer Disc.",
+     "b": "down 5-10%",
+     "c": "none",
+     "w": "No cause found. No filing, report date, rating change or company headline was found for the session. Consumer Disc. stocks fell (median -1.78%, 82 of 87 down), but not by enough to pass the sector test for a 5% fall.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "TARS",
+     "n": "Tarsus Pharmaceuticals, Inc.",
+     "m": -5.0,
+     "s": "Healthcare",
+     "b": "down 5-10%",
+     "c": "news",
+     "w": "Fell after an 8-K accepted at 4:01 pm ET on Dec 29, after the previous close: the company's Pharmakon loan was amended on Dec 24, growing to $175M with $100M of new cash, at SOFR plus 5.40%, maturing in December 2031. Healthcare stocks fell less (median -0.72%).",
+     "src": "SEC 8-K (material agreement, new debt), accepted 2026-12-29 16:01 ET",
+     "l": "https://www.sec.gov/Archives/edgar/data/1819790/000181979026000081/tars-20261224.htm",
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "SHOO",
+     "n": "Steven Madden",
+     "m": -5.29,
+     "s": "Consumer Disc.",
+     "b": "down 5-10%",
+     "c": "none",
+     "w": "No cause found. No filing, report date, rating change or company headline was found for the session. Consumer Disc. stocks fell (median -1.78%, 82 of 87 down), but not by enough to pass the sector test for a 5% fall.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "FIGS",
+     "n": "FIGS, Inc.",
+     "m": -6.44,
+     "s": "Consumer Disc.",
+     "b": "down 5-10%",
+     "c": "sector",
+     "w": "Fell with the apparel stocks: all 8 listed ones fell, median -2.50%, against -1.09% for all listed stocks. No company news was found.",
+     "src": "Consumer-Apparel peers: 0 up / 8 down, median -2.50%",
+     "l": null,
+     "by": "desk",
+     "d": null
+    },
+    {
+     "t": "MAAS",
+     "n": "Maase Inc.",
+     "m": -9.61,
+     "s": "Technology",
+     "b": "down 5-10%",
+     "c": "none",
+     "w": "No cause found. No filing, report date, rating change or company headline was found for the session. It had fallen 40.63% the session before.",
+     "src": "",
+     "l": null,
+     "by": "desk",
+     "d": null
+    }
+   ],
+   "drivers": {
+    "news": 3
+   },
+   "check": "Check against this site's own stored closing prices, stock by stock: 681 of 681 moves agree to 0.05 of a point.",
+   "no_price": [
+    "TECH",
+    "VAL",
+    "DV",
+    "INDV"
+   ],
+   "left_out": [
+    "2222.SR"
+   ],
+   "gaps": []
+  },
   {
    "date": "2026-12-29",
    "prev": "2026-12-28",
@@ -352,7 +723,9 @@
    "left_out": [
     "2222.SR"
    ],
-   "gaps": []
+   "gaps": [
+    "SEC filings and analyst rating changes for this session were read on Dec 30, a day late. One filing was found: a Schedule 13D on Universal Technical Institute, accepted Dec 29 at 4:22 pm ET, after the close."
+   ]
   },
   {
    "date": "2026-12-28",
@@ -618,7 +991,9 @@
    "left_out": [
     "2222.SR"
    ],
-   "gaps": []
+   "gaps": [
+    "SEC filings and analyst rating changes for this session were read on Dec 30, two days late; none was found."
+   ]
   },
   {
    "date": "2026-12-24",
@@ -1246,7 +1621,9 @@
    "left_out": [
     "2222.SR"
    ],
-   "gaps": []
+   "gaps": [
+    "SEC filings and analyst rating changes for this session were read again on Dec 30; nothing new was found."
+   ]
   },
   {
    "date": "2026-12-22",
@@ -6417,8 +6794,6 @@
   },
   {
    "date": "2026-12-15",
-   "prev": "2026-12-14",
-   "made_at": "2026-12-15 22:41Z",
    "bench": {
     "S&P 500": -1.3,
     "Nasdaq Composite": -0.87,
@@ -6433,9 +6808,6 @@
     "up5": 8,
     "down5": 18
    },
-   "same_way": 508,
-   "priced": 681,
-   "listed": 686,
    "counts": {
     "up 20%+": 0,
     "up 10-20%": 0,
@@ -6481,490 +6853,7 @@
      "down": 8
     }
    },
-   "read": 26,
-   "note": {
-    "why": "The fall was broad. The S&P 500 fell 1.30% and the Nasdaq Composite 0.87%; the equal-weight S&P 500 fund fell 1.33% and the Russell 2000 1.34%. The median listed stock fell 1.33%: 508 of 681 fell and 173 rose.\n\nPress wraps read today named two things: inflation that stayed high (Motley Fool at midday: \"Stocks Slide as Inflation Remains Sticky Despite Oracle's 10% Surge\") and energy shares (Reuters after the close: \"Oracle jumps but US stocks close down as energy shares weigh\"). Both are the publishers' own summaries of the day.\n\nConsumer Disc. led the fall (median -2.83%, 78 of 87 fell, XLY -1.53%) and gave 8 of the 18 stocks that fell 5% or more. Real Estate (-2.46%), Energy (-2.07%, XLE -2.26%), Materials (-1.96%) and Industrials (-1.67%) also fell more than the median stock. Healthcare (-0.40%), Technology (-0.46%) and Semiconductors (-0.47%) held up best; Technology gave 5 of the 8 stocks that rose 5% or more.\n\n26 stocks moved 5% or more (8 up, 18 down). One was earnings: Oracle rose 9.86%, the largest rise, after results and raised guidance filed the evening before. The largest fall was Warby Parker -10.83%, with no company news, as its sector fell. For 14 of the 26 no cause was found.",
-    "sources": [
-     "Motley Fool, \"Stock Market Midday, Dec. 15: Stocks Slide as Inflation Remains Sticky Despite Oracle's 10% Surge\"",
-     "Reuters, \"Oracle jumps but US stocks close down as energy shares weigh\"",
-     "Motley Fool, \"Stock Market Today, Dec. 15: Oracle Jumps on Strong Fiscal Q2 Results and Raised Guidance\""
-    ]
-   },
-   "sectors": [
-    {
-     "n": 87,
-     "median": -2.83,
-     "up": 9,
-     "down": 78,
-     "up5": 0,
-     "down5": 8,
-     "name": "Consumer Disc.",
-     "etf": "XLY",
-     "etf_move": -1.53
-    },
-    {
-     "n": 43,
-     "median": -2.07,
-     "up": 10,
-     "down": 33,
-     "up5": 0,
-     "down5": 0,
-     "name": "Energy",
-     "etf": "XLE",
-     "etf_move": -2.26
-    },
-    {
-     "n": 43,
-     "median": -1.96,
-     "up": 3,
-     "down": 40,
-     "up5": 0,
-     "down5": 0,
-     "name": "Materials",
-     "etf": "XLB",
-     "etf_move": -2.24
-    },
-    {
-     "n": 6,
-     "median": -1.88,
-     "up": 1,
-     "down": 5,
-     "up5": 0,
-     "down5": 1,
-     "name": "Financials",
-     "etf": "XLF",
-     "etf_move": -1.58
-    },
-    {
-     "n": 153,
-     "median": -1.67,
-     "up": 15,
-     "down": 138,
-     "up5": 0,
-     "down5": 2,
-     "name": "Industrials",
-     "etf": "XLI",
-     "etf_move": -1.83
-    },
-    {
-     "n": 6,
-     "median": -0.9,
-     "up": 1,
-     "down": 5,
-     "up5": 0,
-     "down5": 0,
-     "name": "Communication",
-     "etf": "XLC",
-     "etf_move": -0.77
-    },
-    {
-     "n": 22,
-     "median": -0.84,
-     "up": 5,
-     "down": 17,
-     "up5": 0,
-     "down5": 1,
-     "name": "Consumer Staples",
-     "etf": "XLP",
-     "etf_move": -1.29
-    },
-    {
-     "n": 56,
-     "median": -0.47,
-     "up": 24,
-     "down": 32,
-     "up5": 1,
-     "down5": 0,
-     "name": "Semiconductors",
-     "etf": "SMH",
-     "etf_move": -1.28
-    },
-    {
-     "n": 132,
-     "median": -0.46,
-     "up": 55,
-     "down": 77,
-     "up5": 5,
-     "down5": 5,
-     "name": "Technology",
-     "etf": "XLK",
-     "etf_move": -0.78
-    },
-    {
-     "n": 129,
-     "median": -0.4,
-     "up": 49,
-     "down": 80,
-     "up5": 2,
-     "down5": 0,
-     "name": "Healthcare",
-     "etf": "XLV",
-     "etf_move": -1.41
-    }
-   ],
-   "groups": [
-    {
-     "n": 42,
-     "median": -0.2,
-     "up": 19,
-     "down": 23,
-     "up5": 1,
-     "down5": 0,
-     "name": "Suppliers to AI data centres (outside chips)"
-    }
-   ],
-   "movers": [
-    {
-     "t": "ORCL",
-     "n": "Oracle",
-     "m": 9.86,
-     "s": "Technology",
-     "b": "up 5-10%",
-     "c": "earnings",
-     "w": "Oracle reported fiscal second-quarter results and raised its guidance after the previous close (8-K accepted 4:15 pm ET on Dec 14), and rose 9.86% on the day. Press reports during and after the session tied the rise to the results.",
-     "src": "SEC 8-K (results), 2026-12-14 16:15 ET; Motley Fool, \"Stock Market Today, Dec. 15: Oracle Jumps on Strong Fiscal Q2 Results and Raised Guidance\"",
-     "l": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm",
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "FSLY",
-     "n": "Fastly, Inc.",
-     "m": 8.67,
-     "s": "Technology",
-     "b": "up 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. The one headline on file is a stock comparison piece. Technology peers fell (median -0.46%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "RBRK",
-     "n": "Rubrik, Inc.",
-     "m": 7.26,
-     "s": "Technology",
-     "b": "up 5-10%",
-     "c": "sector",
-     "w": "No company news found. Its cybersecurity software peers rose with it: 4 of 5 listed rose, median +3.78%, while the median listed stock fell 1.33%.",
-     "src": "Peers: Software-Cybersecurity, 4 of 5 up, median +3.78%",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "DDOG",
-     "n": "Datadog",
-     "m": 6.27,
-     "s": "Technology",
-     "b": "up 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. The headlines on file are comparison pieces and an insider sale reported after the close. Technology peers fell (median -0.46%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "AMBA",
-     "n": "Ambarella, Inc.",
-     "m": 5.54,
-     "s": "Semiconductors",
-     "b": "up 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. Chip peers fell (median -0.47%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "VCYT",
-     "n": "Veracyte",
-     "m": 5.32,
-     "s": "Healthcare",
-     "b": "up 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. The one headline is a market-size report that names many companies. Diagnostics peers barely moved (median +0.25%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "ALMR",
-     "n": "Alamar Biosciences, Inc.",
-     "m": 5.28,
-     "s": "Healthcare",
-     "b": "up 5-10%",
-     "c": "none",
-     "w": "No cause found. BofA cut its price target to $31 from $35 before the open and kept its Neutral rating, which runs against the rise. Healthcare peers fell (median -0.40%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "OKTA",
-     "n": "Okta",
-     "m": 5.2,
-     "s": "Technology",
-     "b": "up 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. The only headline is an insider sale reported after the previous close. Its listed cybersecurity software peers rose (median +3.78%), but Okta is filed under identity software, not that industry.",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "DORM",
-     "n": "Dorman Products",
-     "m": -5.03,
-     "s": "Consumer Disc.",
-     "b": "down 5-10%",
-     "c": "sector",
-     "w": "No company news found. All 5 listed auto parts stocks fell, median -3.41%.",
-     "src": "Peers: Consumer-AutoParts, 5 of 5 down, median -3.41%",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "XPEL",
-     "n": "XPEL",
-     "m": -5.06,
-     "s": "Consumer Disc.",
-     "b": "down 5-10%",
-     "c": "sector",
-     "w": "No company news found. Consumer Disc. stocks fell together: 78 of 87 listed fell, median -2.83% (XLY -1.53%), against -1.33% for the median listed stock.",
-     "src": "Peers: Consumer Disc., 78 of 87 down, median -2.83%",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "ULTA",
-     "n": "Ulta Beauty",
-     "m": -5.12,
-     "s": "Consumer Staples",
-     "b": "down 5-10%",
-     "c": "market",
-     "w": "No company news found. The whole market fell: the S&P 500 fell 1.30% and 508 of 681 listed stocks fell.",
-     "src": "S&P 500 -1.30%; 508 of 681 listed stocks down",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "SAIA",
-     "n": "Saia",
-     "m": -5.22,
-     "s": "Industrials",
-     "b": "down 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. Trucking peers fell less (median -1.62%), too little to count as the cause.",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "CXM",
-     "n": "Sprinklr",
-     "m": -5.5,
-     "s": "Technology",
-     "b": "down 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. Technology peers fell only slightly (median -0.46%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "AGNT",
-     "n": "eXp World Holdings",
-     "m": -5.65,
-     "s": "Real Estate",
-     "b": "down 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. Real Estate has too few listed stocks (4) to serve as a yardstick.",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "AZO",
-     "n": "AutoZone",
-     "m": -5.7,
-     "s": "Consumer Disc.",
-     "b": "down 5-10%",
-     "c": "sector",
-     "w": "No company news found. Consumer Disc. stocks fell together: 78 of 87 listed fell, median -2.83% (XLY -1.53%), against -1.33% for the median listed stock.",
-     "src": "Peers: Consumer Disc., 78 of 87 down, median -2.83%",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "MBLY",
-     "n": "Mobileye Global Inc.",
-     "m": -5.83,
-     "s": "Consumer Disc.",
-     "b": "down 5-10%",
-     "c": "sector",
-     "w": "No company news found. Consumer Disc. stocks fell together: 78 of 87 listed fell, median -2.83% (XLY -1.53%), against -1.33% for the median listed stock.",
-     "src": "Peers: Consumer Disc., 78 of 87 down, median -2.83%",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "MATX",
-     "n": "Matson",
-     "m": -5.88,
-     "s": "Industrials",
-     "b": "down 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. The one headline is a market-size report that names many companies. Industrials fell less (median -1.67%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "VIA",
-     "n": "Via Transportation, Inc.",
-     "m": -6.3,
-     "s": "Technology",
-     "b": "down 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. Technology peers fell only slightly (median -0.46%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "RELY",
-     "n": "Remitly",
-     "m": -6.36,
-     "s": "Financials",
-     "b": "down 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. Financials fell less (median -1.88%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "WIX",
-     "n": "Wix.com Ltd.",
-     "m": -6.53,
-     "s": "Technology",
-     "b": "down 5-10%",
-     "c": "none",
-     "w": "No filing, report, analyst rating change or company headline that explains the move was found for this session. The one headline, a product launch with Bluevine at 9:00 am ET, is not tied to the fall by any source read. Technology peers fell only slightly (median -0.46%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "SHOO",
-     "n": "Steven Madden",
-     "m": -6.57,
-     "s": "Consumer Disc.",
-     "b": "down 5-10%",
-     "c": "sector",
-     "w": "No company news found. Consumer Disc. stocks fell together: 78 of 87 listed fell, median -2.83% (XLY -1.53%), against -1.33% for the median listed stock.",
-     "src": "Peers: Consumer Disc., 78 of 87 down, median -2.83%",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "LZ",
-     "n": "LegalZoom.com",
-     "m": -6.6,
-     "s": "Technology",
-     "b": "down 5-10%",
-     "c": "news",
-     "w": "After the previous close LegalZoom announced it is buying Nav, a business credit service, for $52.5 million (press release 5:37 pm ET, 8-K 6:46 pm ET on Dec 14). It was the company's only news in the window, and the stock fell 6.60%.",
-     "src": "GlobeNewswire, \"LegalZoom Acquires Nav to Bring Business Credit and Funding Readiness to Small Businesses\"; SEC 8-K 2026-12-14 18:46 ET",
-     "l": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000039/lz-20261214.htm",
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "CPRI",
-     "n": "Capri Holdings",
-     "m": -7.3,
-     "s": "Consumer Disc.",
-     "b": "down 5-10%",
-     "c": "sector",
-     "w": "No company news found. Consumer Disc. stocks fell together: 78 of 87 listed fell, median -2.83% (XLY -1.53%), against -1.33% for the median listed stock.",
-     "src": "Peers: Consumer Disc., 78 of 87 down, median -2.83%",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "KVYO",
-     "n": "Klaviyo",
-     "m": -7.37,
-     "s": "Technology",
-     "b": "down 5-10%",
-     "c": "none",
-     "w": "No cause found. An 8-K accepted at 5:10 pm ET on Dec 14 reports a director stepping down with no disagreement stated; no source read ties the fall to it. Technology peers fell only slightly (median -0.46%).",
-     "src": "",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "EYE",
-     "n": "National Vision",
-     "m": -8.88,
-     "s": "Consumer Disc.",
-     "b": "down 5-10%",
-     "c": "sector",
-     "w": "Before the open the company set out a new store-and-online strategy and kept its fiscal 2026 outlook unchanged; no source read ties the fall to that. Consumer Disc. stocks fell together: 78 of 87 listed fell, median -2.83% (XLY -1.53%), against -1.33% for the median listed stock.",
-     "src": "Peers: Consumer Disc., 78 of 87 down, median -2.83%; Business Wire, \"National Vision Unveils Unified Commerce Vision to Set a New Standard in Optical Retail\"",
-     "l": null,
-     "by": "desk",
-     "d": null
-    },
-    {
-     "t": "WRBY",
-     "n": "Warby Parker Inc.",
-     "m": -10.83,
-     "s": "Consumer Disc.",
-     "b": "down 10-20%",
-     "c": "sector",
-     "w": "No company news found. Consumer Disc. stocks fell together: 78 of 87 listed fell, median -2.83% (XLY -1.53%), against -1.33% for the median listed stock. Warby Parker fell 10.83%, the most of any listed stock.",
-     "src": "Peers: Consumer Disc., 78 of 87 down, median -2.83%",
-     "l": null,
-     "by": "desk",
-     "d": null
-    }
-   ],
-   "drivers": {},
-   "check": "Check against this site's own stored closing prices, stock by stock: 681 of 681 moves agree to 0.05 of a point.",
-   "no_price": [
-    "TECH",
-    "VAL",
-    "DV",
-    "INDV"
-   ],
-   "left_out": [
-    "2222.SR"
-   ],
-   "gaps": []
+   "read": 26
   },
   {
    "date": "2026-12-14",
