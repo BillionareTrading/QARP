@@ -3623,6 +3623,16 @@ function deskCandidates() {
   return { held: out, fresh, waiting, blocked: blocked.sort((a, b) => b.score - a.score), book, watch };
 }
 
+// 2026-12-30 (site review): a payload baked during the session carries that moment's prices, not the close. With no
+// live quotes on the page the desk printed "Wednesday Dec 30 close" at 11:00 ET. Returns the ET time of the bake
+// ("10:37") when it fell inside the trading hours of the session the prices belong to, else null.
+function bakedMidSession() {
+  const b = DATA && DATA.meta && DATA.meta.built_at ? new Date(DATA.meta.built_at) : null;
+  if (!b || isNaN(b)) return null;
+  const c = etClock(b), sess = dataSession();
+  if (c.iso !== sess || c.mins < 570 || c.mins >= closeMins(sess)) return null;
+  return `${Math.floor(c.mins / 60)}:${String(c.mins % 60).padStart(2, "0")}`;
+}
 function deskHeader() {
   const D = deskD();
   const sess = dataSession(), last = lastSessionDate();
@@ -3631,7 +3641,9 @@ function deskHeader() {
   const built = DATA.meta && DATA.meta.built_at ? new Date(DATA.meta.built_at) : null;
   const age = built && !isNaN(built) ? Math.max(0, Math.round((Date.now() - built) / 60000)) : null;
   const ageTxt = age == null ? "" : age < 90 ? `${age} min ago` : `${Math.round(age / 60)} h ago`;
-  const priceTxt = live ? `live, ${deskDate(last)} session` : `${fullDayName(sess)} ${deskDate(sess)} close`;
+  const mid = live ? null : bakedMidSession();
+  const priceTxt = live ? `live, ${deskDate(last)} session` : mid ? `${fullDayName(sess)} ${deskDate(sess)} at ${mid} ET, not the close`
+    : `${fullDayName(sess)} ${deskDate(sess)} close`;
   return `<div class="pd-head">
     <div class="pd-kicker">Position desk</div>
     <div class="pd-stamps">
@@ -3648,7 +3660,7 @@ function deskBook() {
   const sleeve = fundRows().reduce((a, r) => a + (r.weight_pct || 0), 0);
   const cells = [
     ["Account", pUSD(t.account, 0)],
-    [holdingsLive() && marketOpenNow() ? "Today" : `${lastCloseName(dataSession())} close`, `<span class="${signClass(dayPct)}">${fmtPct(dayPct, 2)}</span>`],
+    [holdingsLive() && marketOpenNow() ? "Today" : bakedMidSession() ? `${lastCloseName(dataSession())} at ${bakedMidSession()} ET` : `${lastCloseName(dataSession())} close`, `<span class="${signClass(dayPct)}">${fmtPct(dayPct, 2)}</span>`],
     ["On your cost", `<span class="${signClass(t.gain_pct)}">${fmtPct(t.gain_pct, 1)}</span>`],
     ["Cash", pUSD(t.cash, 0)],
     ["Funds (ETF sleeve)", `${fmtNum(sleeve, 1)}% of the account`],
