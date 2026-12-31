@@ -430,7 +430,7 @@ const TIPS = {
   calls: { t: "Calls", d: "Every verdict this name has received, as dated calls. Each call locks its entry price when issued: closed calls (🔒) show the return locked when the verdict changed on a re-score; the open call (→) marks to the live price. Daily price moves never change a call — only deliberate re-scores do." },
   catalyst: { t: "X Pulse & Event", d: "Two real signals, nothing invented. THE BAR: today's X (Twitter) post mix on covered names (holdings + strong buys) — green bullish / gray neutral / red bearish, from actual posts Grok read; a thin gray 'quiet' bar means under 5 substantive posts, which is a finding, not a default. THE DOT: a dated event from the desk's ledger (● date · countdown), frozen when first verified and kept until it passes. Hover = the crowd's theme + freshest headline. Click the row for the full catalyst card. Every name carries a date: brass ● = a verified catalyst from the desk ledger; muted ○ = the next scheduled print (a calendar item, not a catalyst). No data at all = the tap-to-read chip." },
   div: { t: "Dividends", d: "Forward annual dividend per share, with the yield (rate ÷ current price) beneath. N/A = the company pays no dividend. Refreshed in the daily build." },
-  div_income: { t: "Dividend income", d: "What Jaleel's position pays per year: shares × annual dividend rate. N/A = non-payer. The KPI strip shows the portfolio total." },
+  div_income: { t: "Dividend income", d: "What the position pays per year: shares × annual dividend rate, before the 30% US tax withheld from a non-US holder. N/A = non-payer. The Dividends box above shows the total for stocks and funds." },
   gain: { t: "Unrealized P/L", d: "Paper profit/loss on positions you still hold (current value minus cost basis). It is NOT money in the bank — it changes with every tick and excludes anything already sold. Realized profits from completed sells will be tracked separately." },
   gain_pct: { t: "Unrealized P/L %", d: "The same unrealized paper profit/loss, as a percent of what you paid for the position." },
   scorecard: { t: "Track record", d: "Each name is grouped by the verdict it FIRST received, then we measure its price change since that date. If the framework works, returns should step down from Strong Buy to Avoid. Alpha = that return minus the S&P over the same window, isolating skill from market drift." },
@@ -784,7 +784,8 @@ function renderKpis() {
     { label: "Cost Basis", value: pUSD(t.cost, 0), delta: `${DATA.portfolio.length + fundRows().length} holdings`, dClass: "muted" },
   ];
   if (t.div_income_yr || !privUnlocked()) cards.push({ label: "Dividends", note: "annual", value: pUSD(t.div_income_yr, 0) + "/yr",
-    delta: privUnlocked() && t.positions ? fmtPct(t.div_income_yr / t.positions * 100, 2).replace("+", "") + " yield" : "", dClass: "muted" });
+    // stocks AND funds (2026-12-31): the yield is on both, and the amount is before the 30% US tax withheld
+    delta: privUnlocked() && t.positions ? fmtPct(t.div_income_yr / (t.positions + (t.etf_value || 0)) * 100, 2).replace("+", "") + " yield · " + fmtUSD(t.div_income_yr * 0.7, 0) + " after 30% US tax" : "", dClass: "muted" });
   cards.push({ label: "Zakat", note: "2.5% · yearly", value: pUSD(zakatOnBook(), 0),
     delta: "on book + cash", dClass: "muted" });
   const lockChip = privUnlocked()
@@ -1602,9 +1603,15 @@ function renderEtfSleeve() {
     { label: "Value", fmt: (s) => (unlocked ? (s.value == null ? "—" : fmtUSD(s.value, 0)) : lockUSD()) },
     { label: "P&L", fmt: (s) => (unlocked ? (s.gain == null ? "—" : `<span class="${signClass(s.gain)}">${fmtUSD(s.gain, 0)}</span>`) : lockUSD()) },
     { label: "Weight", fmt: (s) => (s.weight_pct == null ? "—" : s.weight_pct.toFixed(1) + "%") },
+    // Dividends (owner 2026-12-31: "There is no dividends column on my portfolio page for the etfs"). A fund has no
+    // declared rate, so this is what it paid per share over the last 365 days; the yearly amount is shares x that.
+    { label: "Div /yr", title: "Shares × the dividends the fund paid per share over the last 12 months, before the 30% US tax withheld from a non-US holder; beside it the yield at today's price. N/A = the fund pays no dividend.",
+      fmt: (s) => (s.div_rate
+        ? `${s.div_income != null ? `<span class="div-rate">${fmtUSD(s.div_income, 2)}</span>` : lockUSD()}<span class="div-yld">${s.div_yield != null ? s.div_yield + "%" : ""}</span>`
+        : (s.div_rate === 0 ? `<span class="muted">N/A</span>` : "—")) },
   ];
   document.querySelector("#etf-sleeve-table thead").innerHTML =
-    `<tr>${cols.map((c) => `<th class="${c.left ? "left" : ""}">${c.label}</th>`).join("")}</tr>`;
+    `<tr>${cols.map((c) => `<th class="${c.left ? "left" : ""}"${c.title ? ` title="${esc(c.title)}"` : ""}>${c.label}</th>`).join("")}</tr>`;
   document.querySelector("#etf-sleeve-table tbody").innerHTML = rows.map((s) =>
     `<tr>${cols.map((c) => `<td class="${c.left ? "left" : ""}">${c.fmt(s)}</td>`).join("")}</tr>`).join("");
 }
