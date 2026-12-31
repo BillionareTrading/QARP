@@ -1161,7 +1161,7 @@ function dayColLabel() {
   let iso = null; try { iso = dataSession(); } catch (e) { iso = null; }
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "Day";
   const d = new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(",", "");
-  return `Day <span class="day-asof">as of ${d}</span>`;
+  return `Day <span class="day-asof" title="Change on the last session, ${d}">${d}</span>`;
 }
 // The header follows the bell to the second: a one-second check that repaints only when open/closed actually changes.
 let _dayColOpen = null;
@@ -1189,9 +1189,11 @@ function extChip(x) {
 }
 
 const U_COLS = [
+  // 2027-01-01 (owner): the verdict and the score sit beside the name, never a scroll away; sector goes last.
   { key: "rank", label: "#", align: "left", fmt: (x) => `<span class="muted">${x.rank}</span>` },
   { key: "ticker", label: "Name", align: "left", fmt: (x) => `<span class="tick">${x.ticker}${cTag(x)}<span class="name">${x.name}</span></span>` },
-  { key: "sector", label: "Sector", align: "left", fmt: (x) => `<span class="muted" title="${esc(x.sector || "")}">${sectorGroup(x.sector)}</span>`, sortVal: (x) => sectorGroup(x.sector) },
+  { key: "verdict", label: "Verdict", align: "left", fmt: (x) => verdictBadge(x.verdict) + reviewTag(x), sortVal: (x) => VERDICT_ORDER.indexOf(x.verdict) },
+  { key: "qarp", label: "QARP", fmt: (x) => `<span class="qarp-cell">${fmtNum(x.qarp, 1)}</span>` },
   { key: "price", label: "Price", fmt: (x) => `<span class="cell-px">${fmtUSD(x.price, 2)}</span>` },
   { key: "day_pct", label: () => dayColLabel(), fmt: (x) => `<span class="cell-day ${signClass(x.day_pct)}">${fmtPct(x.day_pct)}</span>` },
   { key: "ext", label: () => extColLabel(), when: () => extColOn(), fmt: (x) => extCell(x), sortVal: (x) => extSort(x) },
@@ -1199,19 +1201,18 @@ const U_COLS = [
       ? `<span class="div-rate">${fmtUSD(x.div_rate, 2)}<span class="div-unit">/sh</span></span><span class="div-yld">${x.div_yield != null ? x.div_yield + "%" : ""}</span>`
       : `<span class="muted">N/A</span>`,
     sortVal: (x) => x.div_yield || 0 },
-  { key: "qarp", label: "QARP", fmt: (x) => `<span class="qarp-cell">${fmtNum(x.qarp, 1)}</span>` },
   { key: "dcf", label: "DCF", fmt: (x) => fmtNum(x.dcf, 1) },
   { key: "pe", label: "P/E t→f", align: "left", fmt: (x) => peCell(x),
     sortVal: PE_SORT },
   { key: "sector_pe", label: "Sector P/E", align: "left", fmt: (x) => sectorPECell(x), sortVal: (x) => sectorPESort(x) },
   { key: "peg", label: "PEG", fmt: (x) => pegCell(x), sortVal: PEG_SORT, naLast: (x) => x.peg == null },
   { key: "mech", label: "Q /105", fmt: (x) => x.mech },
-  { key: "verdict", label: "Verdict", align: "left", fmt: (x) => verdictBadge(x.verdict) + reviewTag(x), sortVal: (x) => VERDICT_ORDER.indexOf(x.verdict) },
   { key: "gate", label: "Gate", fmt: (x) => momGate(x),
     sortVal: (x) => { const m = gateNow(x); return m ? { GO: 2, TURN: 1, WAIT: 0 }[m.state] : -1; } },
   { key: "catalyst", label: "X Pulse", fmt: (x) => catalystCell(x), sortVal: (x) => ((x.catalyst ? x.catalyst.score : 0) * 100) + (x.pulse ? ((x.pulse.b || 0) - (x.pulse.r || 0)) : -1) },
   { key: "calls", label: "Calls", align: "left", fmt: (x) => callsCell(x.ticker, x.price),
     sortVal: (x) => openCallReturn(x.ticker, x.price) },
+  { key: "sector", label: "Sector", align: "left", fmt: (x) => `<span class="muted" title="${esc(x.sector || "")}">${sectorGroup(x.sector)}</span>`, sortVal: (x) => sectorGroup(x.sector) },
 ];
 let uSort = { key: "rank", dir: 1 };
 
@@ -1347,6 +1348,8 @@ function renderUniverseTable() {
 /* ---------- render: Portfolio ---------- */
 const P_COLS = [
   { key: "ticker", label: "Name", align: "left", fmt: (x) => `<span class="tick">${x.ticker}<span class="name">${x.name}</span></span>` },
+  { key: "verdict", label: "Verdict", align: "left", fmt: (x) => verdictBadge(x.verdict) + reviewTag(x), sortVal: (x) => VERDICT_ORDER.indexOf(x.verdict) },
+  { key: "qarp", label: "QARP", fmt: (x) => `<span class="qarp-cell">${fmtNum(x.qarp, 1)}</span>` },
   { key: "price", label: "Price", fmt: (x) => `<span class="cell-px">${fmtUSD(x.price, 2)}</span>` },
   // avg cost is PER-SHARE (scale-free) — published as avg_cost so it survives the privacy
   // split; the shares/cost fallback keeps working after the owner unlock merges them in.
@@ -1362,11 +1365,9 @@ const P_COLS = [
       ? `<span class="div-rate">${fmtUSD(x.div_income, 2)}</span>`
       : (!privUnlocked() && x.div_rate ? lockUSD() : `<span class="muted">N/A</span>`),
     sortVal: (x) => (x.div_income != null ? x.div_income : x.div_rate || 0) },
-  { key: "qarp", label: "QARP", fmt: (x) => `<span class="qarp-cell">${fmtNum(x.qarp, 1)}</span>` },
   { key: "pe", label: "P/E t→f", align: "left", fmt: (x) => peCell(x), sortVal: PE_SORT },
   { key: "sector_pe", label: "Sector P/E", align: "left", fmt: (x) => sectorPECell(x), sortVal: (x) => sectorPESort(x) },
   { key: "peg", label: "PEG", fmt: (x) => pegCell(x), sortVal: PEG_SORT, naLast: (x) => x.peg == null },
-  { key: "verdict", label: "Verdict", align: "left", fmt: (x) => verdictBadge(x.verdict) + reviewTag(x), sortVal: (x) => VERDICT_ORDER.indexOf(x.verdict) },
   // Gate + X Pulse joined the holdings table 2026-09-08 (user ask) — same renderers and
   // sort logic as the universe table; portfolio rows already carry mom/catalyst/pulse.
   { key: "gate", label: "Gate", fmt: (x) => momGate(x),
