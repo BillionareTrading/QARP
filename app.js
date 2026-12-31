@@ -175,7 +175,7 @@ function pendingText(x) {
   const pd = x && x.pending;
   if (!pd) return "";
   const dir = pd.dir === "cut" ? "a cut to" : pd.dir === "raise" ? "a move up to" : "a change to";
-  return `Proposed on ${pd.date || "—"} from ${trigWords(pd.trig) || "a weak input"}: ${dir} ${pd.tier || "another tier"}. It counts only if a primary-source re-read confirms it` + (pd.expires ? ` (the proposal lapses ${pd.expires}).` : ".");
+  return `Proposed on ${pd.date || "—"} from ${trigWords(pd.trig) || "a weak input"}: ${dir} ${pd.tier || "another tier"}. It is applied only when a new company filing confirms it` + (pd.expires ? ` (the proposal lapses ${pd.expires}).` : ".");
 }
 function pendingNote(d) {
   if (!d || !d.pending) return "";
@@ -196,7 +196,7 @@ function trackAKv(d, kv) {
     kv.push(["Newest filing", `${esc(f.ev.form || "filing")} of ${esc(f.ev.date)} <span class="${f.ev.read ? "pos" : "muted"}">· ${f.ev.read ? "read by the desk" : "not yet read"}</span>`]);
   }
   if (d && d.trig) {
-    kv.push(["Re-read trigger", `${esc(trigWords(d.trig))}${trigIsPrimary(d.trig) ? "" : ' <span class="muted">(weak input — a tier change from it is only a proposal)</span>'}${d.reads_split ? ' <span class="muted">· the two reads split; stricter shown</span>' : ""}`]);
+    kv.push(["Re-read trigger", `${esc(trigWords(d.trig))}${trigIsPrimary(d.trig) ? "" : ' <span class="muted">(not a company filing: a move up to a buy rating from it waits for a new filing; any other change applies at once)</span>'}${d.reads_split ? ' <span class="muted">· the two reads split; stricter shown</span>' : ""}`]);
   }
 }
 function fmtHbTime(iso) {
