@@ -147,7 +147,7 @@ function publicNote(html) {
     .trim();
 }
 // 2027-01-01 (owner: "why is it a million words ... who is going to read that?"): the company card shows the
-// newest review and the case in a few lines each; every older review sits behind one click, one per line.
+// newest review and the case in a few lines each. Older reviews are not shown at all (and the build no longer sends them).
 function noteCut(t, soft, hard) {
   t = String(t || "").replace(/\s+/g, " ").trim();
   if (t.length <= hard) return t;
@@ -180,11 +180,11 @@ function noteCard(html) {
   let out = "";
   if (revs.length) out += `<p class="note-p"><b>${word(revs[0])} ${noteDay(revs[0].day)}.</b> ${noteCut(revs[0].body, 200, 330)}</p>`;
   if (base) out += `<p class="note-p"><b>The case.</b> ${noteCut(base, 220, 360)}</p>`;
-  const rest = revs.length + (base ? 1 : 0);
-  const long = (revs.length && revs[0].body.length > 330) || base.length > 360 || revs.length > 1;
+  // Only the newest review is ever shown. "Read in full" opens that review and the case uncut, nothing older.
+  const long = (revs.length && revs[0].body.length > 330) || base.length > 360;
   if (long) {
-    out += `<details class="note-more"><summary>Full note${revs.length > 1 ? ` and ${revs.length - 1} earlier review${revs.length > 2 ? "s" : ""}` : ""}</summary>`
-      + revs.map((r) => `<p class="note-p"><b>${word(r)} ${noteDay(r.day)}.</b> ${r.body}</p>`).join("")
+    out += `<details class="note-more"><summary>Read in full</summary>`
+      + (revs.length ? `<p class="note-p"><b>${word(revs[0])} ${noteDay(revs[0].day)}.</b> ${revs[0].body}</p>` : "")
       + (base ? `<p class="note-p"><b>The case.</b> ${base}</p>` : "") + `</details>`;
   }
   return out || publicNote(html);
