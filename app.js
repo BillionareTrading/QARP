@@ -146,6 +146,56 @@ function publicNote(html) {
     .replace(/\[RE-?SCORED (\d{4}-\d\d-\d\d)[^:\]]*:\s*([^\]]*)\]/g, "<b>Re-scored $1:</b> $2")
     .trim();
 }
+// 2027-01-01 (owner: "why is it a million words ... who is going to read that?"): the company card shows the
+// newest review and the case in a few lines each; every older review sits behind one click, one per line.
+function noteCut(t, soft, hard) {
+  t = String(t || "").replace(/\s+/g, " ").trim();
+  if (t.length <= hard) return t;
+  const parts = t.split(/(?<=[a-z0-9%)"'][.!?])\s+(?=[A-Z$"(])/);
+  let out = "";
+  for (const p of parts) {
+    if (out && (out.length + p.length + 1) > hard) break;
+    out = out ? out + " " + p : p;
+    if (out.length >= soft) break;
+  }
+  if (out.length > hard) out = out.slice(0, hard).replace(/\s+\S*$/, "") + "…";
+  return out;
+}
+function noteDay(iso) {
+  const d = new Date(iso + "T12:00:00Z");
+  return isNaN(d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+function noteCard(html) {
+  const raw = String(html || "")
+    .replace(/\[PROPOSED [^\]]*\]\s*/g, "")
+    .replace(/\[UNDER REVIEW:[^\]]*\]\s*/g, "")
+    .replace(/\s*RE-SCORE DELIBERATELY HALTED[^.\]]*\.?/g, "");
+  const revs = [];
+  const base = raw.replace(/\[(REVIEWED|RE-?SCORED) (\d{4}-\d\d-\d\d)([^:\]]*)(?::\s*([^\]]*))?\]\s*/g, (m, kind, day, tag, body) => {
+    if (body && body.trim()) revs.push({ day, moved: /^RE/.test(kind) && kind !== "REVIEWED" && !/held/i.test(tag), body: body.trim() });
+    return "";
+  }).trim();
+  revs.sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
+  const word = (r) => (r.moved ? "Re-scored" : "Reviewed");
+  let out = "";
+  if (revs.length) out += `<p class="note-p"><b>${word(revs[0])} ${noteDay(revs[0].day)}.</b> ${noteCut(revs[0].body, 200, 330)}</p>`;
+  if (base) out += `<p class="note-p"><b>The case.</b> ${noteCut(base, 220, 360)}</p>`;
+  const rest = revs.length + (base ? 1 : 0);
+  const long = (revs.length && revs[0].body.length > 330) || base.length > 360 || revs.length > 1;
+  if (long) {
+    out += `<details class="note-more"><summary>Full note${revs.length > 1 ? ` and ${revs.length - 1} earlier review${revs.length > 2 ? "s" : ""}` : ""}</summary>`
+      + revs.map((r) => `<p class="note-p"><b>${word(r)} ${noteDay(r.day)}.</b> ${r.body}</p>`).join("")
+      + (base ? `<p class="note-p"><b>The case.</b> ${base}</p>` : "") + `</details>`;
+  }
+  return out || publicNote(html);
+}
+// Same rule for the company description: two sentences, the rest on a click.
+function aboutCard(desc) {
+  const full = String(desc || "").replace(/\s+/g, " ").trim();
+  const cut = noteCut(full, 150, 300);
+  if (cut.length >= full.length) return esc(full);
+  return `<p class="note-p">${esc(cut)}</p><details class="note-more"><summary>Full description</summary><p class="note-p">${esc(full)}</p></details>`;
+}
 function controlFlag(x) {
   // Track A phase 2 (2026-10-30) logic, now for the Control Center only.
   const t = x && x.under_review;
@@ -1851,10 +1901,10 @@ function openDrawer(ticker) {
         <span class="fin-src">${d.sec_fin.url ? `<a href="${esc(safeUrl(d.sec_fin.url))}" target="_blank" rel="noopener noreferrer" onclick="openSecDoc(event, this)">${esc(d.sec_fin.form || "")} filed ${esc(d.sec_fin.filed || "")} · EDGAR</a>` : esc(d.sec_fin.period || "")}</span>
         ${d.sec_fin.newer ? `<div class="er-newer">${secNewerNote(d.sec_fin)}</div>` : ""}
       </div>` : ""}
-    ${ab && ab.desc ? `<h4>What the company does</h4><div class="dcf-note">${esc(ab.desc)}</div>` : ""}
+    ${ab && ab.desc ? `<h4>What the company does</h4><div class="dcf-note">${aboutCard(ab.desc)}</div>` : ""}
 
     ${callsFor(ticker).length ? `<h4>Calls on this stock <span class="muted" style="font-weight:400">(each rating, the dates it stood, and the price move over them)</span></h4><div class="calls-full">${callsFull(ticker, (x || p || {}).price)}</div>` : ""}
-    ${has(d.dcf_note) ? `<h4>DCF / thesis note</h4><div class="dcf-note">${publicNote(d.dcf_note)}</div>` : ""}
+    ${has(d.dcf_note) ? `<h4>Thesis</h4><div class="dcf-note">${noteCard(d.dcf_note)}</div>` : ""}
     ${bzHoldingNewsHtml(ticker)}
     <section id="drawer-pulse" class="drawer-pulse"></section>
     <section id="drawer-cread" class="drawer-pulse"></section>`;

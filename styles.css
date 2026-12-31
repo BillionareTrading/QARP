@@ -2307,3 +2307,14 @@ table.mv-t > tbody > tr > td { vertical-align: top; }
     position: sticky; left: 0; z-index: 2; background: var(--surface); box-shadow: 1px 0 0 var(--line-2); }
   #u-table tbody tr:hover td:nth-child(2), #p-table tbody tr:hover td:nth-child(1) { background: var(--surface-2); }
 }
+
+/* 2027-01-01: the thesis on the company card is a few lines; the full note opens on a click. */
+.dcf-note .note-p { margin: 0 0 7px; }
+.dcf-note .note-p:last-child { margin-bottom: 0; }
+.note-more { margin-top: 4px; }
+.note-more > summary { cursor: pointer; color: var(--brand); font-size: 12px; font-weight: 600; list-style: none; }
+.note-more > summary::-webkit-details-marker { display: none; }
+.note-more > summary::after { content: " ▾"; }
+.note-more[open] > summary::after { content: " ▴"; }
+.note-more[open] > summary { margin-bottom: 8px; }
+.note-more .note-p { font-size: 12.5px; color: var(--ink-2, var(--ink)); padding-top: 7px; border-top: 1px solid var(--line-2); }
